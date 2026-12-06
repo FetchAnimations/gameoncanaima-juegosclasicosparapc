@@ -12,7 +12,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* CSS Retro Windows XP Luna Styling - Optimizado para navegadores antiguos */
         :root {
             --xp-blue-dark: #003399;
             --xp-blue-main: #0058e6;
@@ -37,7 +36,6 @@
             user-select: none;
         }
 
-        /* Windows XP Window Style */
         .xp-window {
             background-color: var(--xp-window-bg);
             border: 3px solid #0055ea;
@@ -138,7 +136,6 @@
             outline: none;
         }
 
-        /* Contenedor dinámico de portadas (Fondo personalizable sin negro forzado) */
         .game-cover-box {
             background-color: #ffffff;
             background-size: cover;
@@ -146,7 +143,6 @@
             background-repeat: no-repeat;
         }
 
-        /* 3D Game Box Effect */
         .box-3d-wrapper {
             perspective: 1000px;
         }
@@ -201,7 +197,6 @@
             background: #222;
         }
 
-        /* Texto y enlaces seleccionables / copiables */
         .formatted-text {
             white-space: pre-wrap;
             word-break: break-word;
@@ -214,7 +209,6 @@
             font-weight: bold;
         }
 
-        /* Star Rating */
         .star-rating {
             display: inline-flex;
             gap: 4px;
@@ -257,6 +251,7 @@
                 <span class="text-sm tracking-wide">GameOnCanaima XP - Preservación de Software & Juegos Clásicos</span>
             </div>
             <div class="flex items-center gap-3">
+                <span id="admin-badge" class="hidden text-[10px] bg-amber-400 text-black font-bold px-2 py-0.5 rounded border border-black">MODO ADMIN</span>
                 <span id="xp-clock" class="text-xs bg-blue-900 px-2 py-0.5 rounded text-white font-mono">12:00 PM</span>
                 <div class="xp-button-close" title="Cerrar">X</div>
             </div>
@@ -283,7 +278,7 @@
             <section class="xp-window">
                 <div class="xp-titlebar">
                     <span><i class="fa-solid fa-desktop mr-1"></i> Bienvenidos a GameOnCanaima</span>
-                    <span class="text-xs">v4.1 MediaFire & Selectable Edition</span>
+                    <span class="text-xs">v4.2 MediaFire, Telegram & Buzón</span>
                 </div>
                 <div class="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
                     <div class="md:col-span-2 space-y-3">
@@ -296,7 +291,7 @@
                             Iniciativa comunitaria dedicada a la compilación y empaquetado portable de títulos emblemáticos optimizados para correr con fluidez en computadoras Retro & Pcs de bajos recursos. Descargas directas y seguras sin acortadores molestos.
                         </p>
                         <div class="flex flex-wrap gap-2 pt-2">
-                            <span class="text-xs bg-green-100 text-green-800 border border-green-400 px-2 py-1 rounded-sm"><i class="fa-solid fa-check"></i> 100% Portables / MediaFire</span>
+                            <span class="text-xs bg-green-100 text-green-800 border border-green-400 px-2 py-1 rounded-sm"><i class="fa-solid fa-check"></i> MediaFire & Telegram</span>
                             <span class="text-xs bg-blue-100 text-blue-800 border border-blue-400 px-2 py-1 rounded-sm"><i class="fa-solid fa-microchip"></i> Bajo Consumo RAM</span>
                         </div>
                     </div>
@@ -308,45 +303,85 @@
                 </div>
             </section>
 
-            <!-- Featured & News -->
+            <!-- Featured, Latest & News -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Juego Destacado -->
-                <section class="lg:col-span-2 xp-window">
-                    <div class="xp-titlebar">
-                        <span><i class="fa-solid fa-star text-yellow-300 mr-1"></i> Juego Destacado de la Semana</span>
-                    </div>
-                    <div class="p-4 flex flex-col md:flex-row gap-4 items-center">
-                        <div id="featured-cover-box" class="w-full md:w-48 h-44 rounded border border-gray-500 flex items-center justify-center overflow-hidden game-cover-box">
-                            <img id="featured-img" src="" alt="Destacado" class="max-w-full max-h-full object-contain">
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Juego Destacado -->
+                    <section class="xp-window">
+                        <div class="xp-titlebar">
+                            <span><i class="fa-solid fa-star text-yellow-300 mr-1"></i> Juego Destacado de la Semana</span>
+                            <span id="featured-badge-reason" class="text-[11px] bg-blue-900 px-2 py-0.5 rounded">Top Descargas</span>
                         </div>
-                        <div class="space-y-2 flex-1">
-                            <div class="flex items-center gap-2">
-                                <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">RECOMENDADO</span>
-                                <h3 id="featured-title" class="text-lg font-bold text-blue-900">Cargando...</h3>
+                        <div class="p-4 flex flex-col md:flex-row gap-4 items-center">
+                            <div id="featured-cover-box" class="w-full md:w-48 h-44 rounded border border-gray-500 flex items-center justify-center overflow-hidden game-cover-box">
+                                <img id="featured-img" src="" alt="Destacado" class="max-w-full max-h-full object-contain">
                             </div>
-                            <p id="featured-desc" class="text-xs text-gray-700 leading-normal formatted-text">Cargando...</p>
-                            <div class="grid grid-cols-2 gap-2 text-xs py-1">
-                                <div><strong>Año:</strong> <span id="featured-year">-</span></div>
-                                <div><strong>Peso:</strong> <span id="featured-size">-</span></div>
-                                <div><strong>Categoría:</strong> <span id="featured-cat">-</span></div>
-                                <div><strong>Rating:</strong> <span id="featured-rating" class="text-amber-600 font-bold">-</span></div>
+                            <div class="space-y-2 flex-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">DESTACADO</span>
+                                    <h3 id="featured-title" class="text-lg font-bold text-blue-900">Cargando...</h3>
+                                </div>
+                                <p id="featured-desc" class="text-xs text-gray-700 leading-normal formatted-text">Cargando...</p>
+                                <div class="grid grid-cols-2 gap-2 text-xs py-1">
+                                    <div><strong>Año:</strong> <span id="featured-year">-</span></div>
+                                    <div><strong>Peso:</strong> <span id="featured-size">-</span></div>
+                                    <div><strong>Categoría:</strong> <span id="featured-cat">-</span></div>
+                                    <div><strong>Descargas:</strong> <span id="featured-downloads" class="text-green-700 font-bold">0</span></div>
+                                </div>
+                                <button id="featured-btn" onclick="" class="xp-btn-action text-xs mt-2">
+                                    <i class="fa-solid fa-circle-play mr-1"></i> Ver Ficha y Descarga
+                                </button>
                             </div>
-                            <button id="featured-btn" onclick="" class="xp-btn-action text-xs mt-2">
-                                <i class="fa-solid fa-circle-play mr-1"></i> Ver Ficha y Descarga
-                            </button>
                         </div>
-                    </div>
-                </section>
+                    </section>
 
-                <!-- Noticias -->
-                <section class="xp-window">
-                    <div class="xp-titlebar">
-                        <span><i class="fa-solid fa-newspaper mr-1"></i> Novedades & Avisos</span>
-                    </div>
-                    <div class="p-3 space-y-3 max-h-64 overflow-y-auto formatted-text" id="news-container">
-                        <!-- Dynamic news -->
-                    </div>
-                </section>
+                    <!-- Últimos juegos publicados -->
+                    <section class="xp-window">
+                        <div class="xp-titlebar">
+                            <span><i class="fa-solid fa-clock-rotate-left text-yellow-300 mr-1"></i> Últimos Juegos Publicados</span>
+                            <span class="text-[11px]">Recientes</span>
+                        </div>
+                        <div id="latest-games-list" class="p-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-[#ece9d8]">
+                            <!-- Dynamic latest games -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Lateral: Noticias + Buzón de Pedidos -->
+                <div class="space-y-6">
+                    <!-- Noticias -->
+                    <section class="xp-window">
+                        <div class="xp-titlebar">
+                            <span><i class="fa-solid fa-newspaper mr-1"></i> Novedades & Avisos</span>
+                        </div>
+                        <div class="p-3 space-y-3 max-h-56 overflow-y-auto formatted-text" id="news-container">
+                            <!-- Dynamic news -->
+                        </div>
+                    </section>
+
+                    <!-- Buzón de Pedidos -->
+                    <section class="xp-window">
+                        <div class="xp-titlebar">
+                            <span><i class="fa-solid fa-inbox text-yellow-300 mr-1"></i> Buzón de Pedidos</span>
+                            <span class="text-[11px]">Pide tu juego</span>
+                        </div>
+                        <form onsubmit="submitGameRequest(event)" class="p-3 space-y-2.5 bg-[#ece9d8] text-xs">
+                            <p class="text-[11px] text-gray-700">¿Buscas algún clásico para PC? Déjalo aquí y te avisamos cuando salga en la web o en Telegram.</p>
+                            <div>
+                                <label class="block font-bold text-gray-800 mb-0.5">Juego pedido:</label>
+                                <input type="text" id="req-game-title" required placeholder="Ej: Age of Empires II (1999)" class="xp-input w-full">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-gray-800 mb-0.5">Tu correo electrónico:</label>
+                                <input type="email" id="req-game-email" required placeholder="tunombre@correo.com" class="xp-input w-full">
+                            </div>
+                            <button type="submit" class="xp-btn-action w-full text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-paper-plane"></i> Enviar Pedido
+                            </button>
+                            <div id="req-status-msg" class="text-[11px] font-bold text-green-800 hidden"></div>
+                        </form>
+                    </section>
+                </div>
             </div>
 
             <!-- CATÁLOGO -->
@@ -397,7 +432,7 @@
                         <button type="submit" class="xp-btn-std w-full justify-center"><i class="fa-solid fa-paper-plane text-blue-600"></i> Enviar</button>
                     </form>
 
-                    <div class="md:col-span-2 space-y-2 max-h-64 overflow-y-auto p-2 bg-white border border-gray-400 rounded formatted-text" id="guestbook-list"></div>
+                    <div class="md:col-span-2 space-y-3 max-h-80 overflow-y-auto p-2 bg-white border border-gray-400 rounded formatted-text" id="guestbook-list"></div>
                 </div>
             </section>
         </div>
@@ -471,9 +506,10 @@
                             <div id="detail-screenshots" class="grid grid-cols-3 gap-2"></div>
                         </div>
 
-                        <!-- DOWNLOAD BTNS (PARTE 1, PARTE 2 Y TELEGRAM) -->
-                        <div class="pt-2 space-y-2" id="download-buttons-container">
-                            <!-- Rendered dynamically -->
+                        <!-- DESCARGAS DISPONIBLES -->
+                        <div class="pt-2 space-y-2">
+                            <h4 class="text-xs font-bold text-gray-800 uppercase border-b border-gray-200 pb-1">Descargas Disponibles:</h4>
+                            <div class="space-y-2" id="download-buttons-container"></div>
                         </div>
                     </div>
                 </div>
@@ -481,11 +517,12 @@
                 <!-- Comentarios del juego -->
                 <div class="border-t border-gray-300 p-4 bg-gray-50">
                     <h3 class="text-sm font-bold text-gray-800 mb-3"><i class="fa-solid fa-comments text-blue-600"></i> Comentarios / Dudas de este Juego</h3>
-                    <form onsubmit="addGameComment(event)" class="flex gap-2 mb-4">
+                    <form onsubmit="addGameComment(event)" class="flex flex-col sm:flex-row gap-2 mb-4">
+                        <input type="text" id="game-comment-nick" placeholder="Tu apodo (opcional)" class="xp-input sm:w-40">
                         <input type="text" id="game-comment-input" required placeholder="Escribe tu reseña o duda..." class="xp-input flex-1">
                         <button type="submit" class="xp-btn-std text-xs">Comentar</button>
                     </form>
-                    <div id="game-comments-list" class="space-y-2 max-h-48 overflow-y-auto formatted-text"></div>
+                    <div id="game-comments-list" class="space-y-3 max-h-64 overflow-y-auto formatted-text"></div>
                 </div>
             </div>
         </div>
@@ -513,7 +550,6 @@
                     </div>
                 </div>
                 
-                <!-- TUTORIAL DESCARGA POR PARTES (SI APLICA) -->
                 <div id="modal-parts-tutorial" class="hidden bg-blue-50 border border-blue-400 p-2.5 rounded space-y-1">
                     <p class="font-bold text-blue-900"><i class="fa-solid fa-puzzle-piece"></i> Tutorial: ¿Cómo descargar e instalar juegos en 2 Partes?</p>
                     <ol class="list-decimal list-inside space-y-1 text-[11px] text-blue-900">
@@ -583,6 +619,7 @@
                 <button onclick="switchAdminTab('news')" id="tab-btn-news" class="tab-btn">Noticias</button>
                 <button onclick="switchAdminTab('donate')" id="tab-btn-donate" class="tab-btn">Donaciones</button>
                 <button onclick="switchAdminTab('comments')" id="tab-btn-comments" class="tab-btn">Moderación Comentarios</button>
+                <button onclick="switchAdminTab('requests')" id="tab-btn-requests" class="tab-btn">Pedidos</button>
             </div>
 
             <div class="p-4 bg-[#ece9d8] overflow-y-auto flex-1 space-y-4">
@@ -612,8 +649,8 @@
                             <input type="url" id="admin-game-img" required class="xp-input w-full">
                         </div>
                         <div>
-                            <label class="block font-bold">URL Descarga MediaFire (Parte 1):</label>
-                            <input type="url" id="admin-game-link" required class="xp-input w-full">
+                            <label class="block font-bold">URL Descarga MediaFire (Parte 1 - Opcional si solo va por Telegram):</label>
+                            <input type="url" id="admin-game-link" class="xp-input w-full" placeholder="https://www.mediafire.com/...">
                         </div>
                         <div>
                             <label class="block font-bold">URL Descarga Parte 2 (Opcional):</label>
@@ -655,7 +692,7 @@
                                     <th class="p-2">Portada</th>
                                     <th class="p-2">Título</th>
                                     <th class="p-2">Género</th>
-                                    <th class="p-2">Partes</th>
+                                    <th class="p-2">Descargas</th>
                                     <th class="p-2 text-center">Acciones</th>
                                 </tr>
                             </thead>
@@ -728,6 +765,14 @@
                     </div>
                 </div>
 
+                <!-- TAB PEDIDOS -->
+                <div id="admin-tab-requests" class="hidden space-y-4">
+                    <div class="bg-white p-3 border border-gray-400 rounded space-y-3 text-xs">
+                        <h4 class="font-bold text-blue-900 border-b pb-1"><i class="fa-solid fa-inbox"></i> Pedidos de Juegos de Usuarios</h4>
+                        <div id="admin-requests-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -750,16 +795,18 @@
         const db = getDatabase(app);
 
         window.GENRES = [
-            "Mundo Abierto", "SandBox", "Disparos", "FPS", "TPS", "Hack and Slash", "Beat em up", "Plataformas", 
-            "RTS/TBS", "Tower Defense", "City Builder", "RPG", "Roguelike", 
-            "Metroidvania", "Aventura Gráfica", "Novela Visual", "Point and Click", 
-            "Survival Horror", "Carreras", "Simulación", "Puzles", "Arcade", "Lucha"
+            "Acción", "Aventura", "Disparos", "Carreras", "Rol (RPG)",
+            "Estrategia", "Simulación", "Deportes", "Puzle", "Plataformas",
+            "Lucha", "MMO", "Indie", "Arcade", "Casual",
+            "Familiar", "Juegos de Mesa", "Educativo", "Cartas"
         ];
 
         window.games = [];
         window.news = [];
         window.donations = [];
         window.guestbook = [];
+        window.gameRequests = [];
+        window.isAdmin = false;
         window.heroSettings = {
             mascotUrl: "https://picsum.photos/id/237/300/200",
             bgUrl: "https://picsum.photos/id/1064/1920/1080",
@@ -771,7 +818,6 @@
         window.currentGameDetailId = null;
         window.secretKeyBuffer = "";
 
-        // Helper para obtener siempre la lista de géneros de un juego (compatible con registros anteriores)
         window.getGameCategories = function(game) {
             if (Array.isArray(game.categories) && game.categories.length > 0) {
                 return game.categories;
@@ -779,7 +825,6 @@
             return game.category ? [game.category] : ["Sin categoría"];
         };
 
-        // Helper para mostrar URLs como texto plano seleccionable y copiable
         window.formatLinksAndNewlines = function(text) {
             if (!text) return "";
             let safeText = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -795,6 +840,7 @@
             window.games = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })) : [];
             renderGames();
             renderFeatured();
+            renderLatestGames();
             if (document.getElementById('modal-admin-panel') && !document.getElementById('modal-admin-panel').classList.contains('hidden')) {
                 renderAdminGamesList();
             }
@@ -819,6 +865,12 @@
             window.guestbook = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse() : [];
             renderGuestbook();
             renderAdminGuestbookList();
+        });
+
+        onValue(ref(db, 'gameRequests'), (snapshot) => {
+            const data = snapshot.val();
+            window.gameRequests = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse() : [];
+            renderAdminRequestsList();
         });
 
         onValue(ref(db, 'heroSettings'), (snapshot) => {
@@ -846,6 +898,12 @@
             const link = document.getElementById('admin-game-link').value.trim();
             const link2 = document.getElementById('admin-game-link2').value.trim();
             const telegramLink = document.getElementById('admin-game-telegram').value.trim();
+
+            if (!link && !telegramLink) {
+                alert("Indica al menos un enlace de descarga (MediaFire Parte 1 o Telegram).");
+                return;
+            }
+
             const shotsRaw = document.getElementById('admin-game-shots').value.trim();
             const desc = document.getElementById('admin-game-desc').value.trim();
 
@@ -854,19 +912,31 @@
             const reqGpu = document.getElementById('admin-game-gpu').value.trim();
             const reqOs = document.getElementById('admin-game-os').value.trim();
 
-            const shots = shotsRaw ? shotsRaw.split(',').map(s => s.trim()) : [];
-            const gameData = { title, category, categories: selectedCats, year, size, img, link, link2, telegramLink, shots, desc, reqCpu, reqRam, reqGpu, reqOs };
+            const shots = shotsRaw ? shotsRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+            const gameData = {
+                title, category, categories: selectedCats, year, size, img,
+                link, link2, telegramLink, shots, desc,
+                reqCpu, reqRam, reqGpu, reqOs
+            };
 
             if (id) {
+                const existing = window.games.find(g => g.id == id) || {};
                 set(ref(db, `games/${id}`), {
                     ...gameData,
-                    rating: window.games.find(g => g.id == id)?.rating || 5.0,
-                    ratingsCount: window.games.find(g => g.id == id)?.ratingsCount || 1,
-                    downloads: window.games.find(g => g.id == id)?.downloads || 0
+                    createdAt: existing.createdAt || Date.now(),
+                    rating: existing.rating || 5.0,
+                    ratingsCount: existing.ratingsCount || 1,
+                    downloads: existing.downloads || 0
                 }).then(() => alert("¡Juego actualizado con éxito!"));
             } else {
                 const newRef = push(ref(db, 'games'));
-                set(newRef, { ...gameData, rating: 5.0, ratingsCount: 1, downloads: 0 }).then(() => alert("¡Juego agregado con éxito!"));
+                set(newRef, {
+                    ...gameData,
+                    createdAt: Date.now(),
+                    rating: 5.0,
+                    ratingsCount: 1,
+                    downloads: 0
+                }).then(() => alert("¡Juego agregado con éxito!"));
             }
             resetGameForm();
         };
@@ -906,24 +976,132 @@
 
         window.deleteDonate = function(id) { remove(ref(db, `donations/${id}`)); };
 
+        // LIBRO DE VISITAS Y RESPUESTAS
         window.addGuestbookComment = function(e) {
             e.preventDefault();
             const nick = document.getElementById('gb-nick').value.trim();
             const msg = document.getElementById('gb-msg').value.trim();
             if (!nick || !msg) return;
-            push(ref(db, 'guestbook'), { nick, msg, date: new Date().toISOString().split('T')[0] });
+            push(ref(db, 'guestbook'), { nick, msg, date: new Date().toISOString().split('T')[0], replies: {} });
             document.getElementById('gb-nick').value = "";
             document.getElementById('gb-msg').value = "";
+        };
+
+        window.toggleReplyBox = function(boxId) {
+            const box = document.getElementById(boxId);
+            if (box) box.classList.toggle('hidden');
+        };
+
+        window.addGuestbookReply = function(e, commentId, inputId) {
+            e.preventDefault();
+            const input = document.getElementById(inputId);
+            const text = input.value.trim();
+            if (!text) return;
+            const nick = window.isAdmin ? "Admin GameOnCanaima" : "Visitante";
+            push(ref(db, `guestbook/${commentId}/replies`), {
+                nick,
+                text,
+                isAdmin: window.isAdmin,
+                date: new Date().toISOString().split('T')[0]
+            });
+            input.value = "";
         };
 
         window.deleteGuestbookComment = function(id) {
             if (confirm("¿Eliminar este comentario?")) remove(ref(db, `guestbook/${id}`));
         };
 
+        // COMENTARIOS DE JUEGO Y RESPUESTAS
+        window.addGameComment = function(e) {
+            e.preventDefault();
+            const nickInput = document.getElementById('game-comment-nick');
+            const input = document.getElementById('game-comment-input');
+            const txt = input.value.trim();
+            if (!txt || !window.currentGameDetailId) return;
+            const nick = window.isAdmin
+                ? "Admin GameOnCanaima"
+                : (nickInput.value.trim() || "Visitante");
+            push(ref(db, `gameComments/${window.currentGameDetailId}`), {
+                nick,
+                text: txt,
+                isAdmin: window.isAdmin
+            });
+            input.value = "";
+        };
+
+        window.addGameCommentReply = function(e, gameId, commentId, inputId) {
+            e.preventDefault();
+            const input = document.getElementById(inputId);
+            const text = input.value.trim();
+            if (!text) return;
+            const nick = window.isAdmin ? "Admin GameOnCanaima" : "Visitante";
+            push(ref(db, `gameComments/${gameId}/${commentId}/replies`), {
+                nick,
+                text,
+                isAdmin: window.isAdmin
+            });
+            input.value = "";
+        };
+
         window.deleteGameComment = function(gameId, commentId) {
             if (confirm("¿Eliminar este comentario de la ficha?")) remove(ref(db, `gameComments/${gameId}/${commentId}`));
         };
 
+        // BUZÓN DE PEDIDOS
+        window.submitGameRequest = function(e) {
+            e.preventDefault();
+            const title = document.getElementById('req-game-title').value.trim();
+            const email = document.getElementById('req-game-email').value.trim();
+            if (!title || !email) return;
+
+            const destinoAdmin = "elvisleonve@gmail.com";
+            const st = document.getElementById('req-status-msg');
+
+            push(ref(db, 'gameRequests'), {
+                title,
+                email,
+                notifyTo: destinoAdmin,
+                status: "Pendiente",
+                date: new Date().toISOString().split('T')[0]
+            });
+
+            fetch(`https://formsubmit.co/ajax/${destinoAdmin}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify({
+                    _subject: `Nuevo pedido GameOnCanaima: ${title}`,
+                    juego_pedido: title,
+                    correo_usuario: email,
+                    aviso_para: destinoAdmin
+                })
+            })
+            .then(res => res.json())
+            .then(() => {
+                document.getElementById('req-game-title').value = "";
+                document.getElementById('req-game-email').value = "";
+                st.innerText = "¡Pedido enviado! Llegará aviso y quedará registrado.";
+                st.classList.remove('hidden');
+                setTimeout(() => st.classList.add('hidden'), 5000);
+            })
+            .catch(() => {
+                document.getElementById('req-game-title').value = "";
+                document.getElementById('req-game-email').value = "";
+                st.innerText = "¡Pedido guardado en el panel! (Activa FormSubmit en tu correo la 1.ª vez).";
+                st.classList.remove('hidden');
+                setTimeout(() => st.classList.add('hidden'), 6000);
+            });
+        };
+
+        window.toggleRequestStatus = function(id, currentStatus) {
+            const nextStatus = currentStatus === "Publicado" ? "Pendiente" : "Publicado";
+            set(ref(db, `gameRequests/${id}/status`), nextStatus);
+        };
+
+        window.deleteGameRequest = function(id) {
+            if (confirm("¿Eliminar este pedido?")) remove(ref(db, `gameRequests/${id}`));
+        };
+
+        // RATING Y DESCARGAS
         window.rateCurrentGame = function(userScore) {
             if (!window.currentGameDetailId) return;
             const game = window.games.find(g => g.id === window.currentGameDetailId);
@@ -968,15 +1146,6 @@
             window.open(urlTarget, '_blank');
         };
 
-        window.addGameComment = function(e) {
-            e.preventDefault();
-            const input = document.getElementById('game-comment-input');
-            const txt = input.value.trim();
-            if (!txt || !window.currentGameDetailId) return;
-            push(ref(db, `gameComments/${window.currentGameDetailId}`), { nick: "Visitante", text: txt });
-            input.value = "";
-        };
-
         // RENDERIZADORES UI
         window.applyHeroSettings = function() {
             document.getElementById('mascot-img').src = window.heroSettings.mascotUrl;
@@ -984,8 +1153,6 @@
             if (window.heroSettings.youtubeUrl) {
                 document.getElementById('top-youtube-btn').href = window.heroSettings.youtubeUrl;
             }
-
-            // Aplicar fondo personalizado a las portadas/fichas de los juegos
             const coverBg = window.heroSettings.coverBgUrl ? `url('${window.heroSettings.coverBgUrl}')` : '#ffffff';
             document.querySelectorAll('.game-cover-box').forEach(el => {
                 el.style.backgroundImage = coverBg;
@@ -1074,19 +1241,50 @@
 
         window.renderFeatured = function() {
             if (!window.games || window.games.length === 0) return;
-            const fg = window.games[0];
+            // Si algún juego supera las 29 descargas (ej. DOOM con 30+), toma el más descargado
+            const sortedByDownloads = [...window.games].sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+            const topGame = sortedByDownloads[0];
+            const fg = (topGame && (topGame.downloads || 0) >= 30) ? topGame : window.games[0];
+
             const cats = getGameCategories(fg);
+            document.getElementById('featured-badge-reason').innerText =
+                (fg.downloads || 0) >= 30 ? `Top (${fg.downloads} descargas)` : "Selección";
             document.getElementById('featured-title').innerText = fg.title;
             document.getElementById('featured-desc').innerHTML = formatLinksAndNewlines(fg.desc);
             document.getElementById('featured-year').innerText = fg.year;
             document.getElementById('featured-size').innerText = fg.size;
             document.getElementById('featured-cat').innerText = cats.join(', ');
-            document.getElementById('featured-rating').innerText = `★ ${fg.rating || 5.0}`;
+            document.getElementById('featured-downloads').innerText = fg.downloads || 0;
             document.getElementById('featured-img').src = fg.img;
             document.getElementById('featured-btn').onclick = () => openGameDetail(fg.id);
             
             const coverBg = window.heroSettings.coverBgUrl ? `url('${window.heroSettings.coverBgUrl}')` : '#ffffff';
             document.getElementById('featured-cover-box').style.backgroundImage = coverBg;
+        };
+
+        window.renderLatestGames = function() {
+            const container = document.getElementById('latest-games-list');
+            if (!container) return;
+            if (!window.games || window.games.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-600 col-span-4">Aún no hay juegos publicados.</p>`;
+                return;
+            }
+            const latest = [...window.games]
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+                .slice(0, 4);
+
+            container.innerHTML = latest.map(g => `
+                <div onclick="openGameDetail('${g.id}')" class="bg-white border border-gray-400 rounded p-2 cursor-pointer hover:border-blue-600 flex flex-col justify-between">
+                    <div class="h-24 w-full flex items-center justify-center bg-gray-100 rounded mb-1.5 overflow-hidden">
+                        <img src="${g.img}" alt="${g.title}" class="max-h-full max-w-full object-contain" onerror="this.src='https://picsum.photos/id/1060/200/200'">
+                    </div>
+                    <div class="text-[11px] font-bold text-blue-900 truncate">${g.title}</div>
+                    <div class="text-[10px] text-gray-500 flex justify-between mt-0.5">
+                        <span>${g.year || '-'}</span>
+                        <span>${g.size || ''}</span>
+                    </div>
+                </div>
+            `).join('');
         };
 
         window.openGameDetail = function(id) {
@@ -1111,21 +1309,21 @@
             document.getElementById('box-front-img').style.backgroundImage = `url('${game.img}')`;
             document.getElementById('box-spine-text').innerText = game.title.substring(0, 15).toUpperCase();
 
-            // Botones de descarga (MediaFire Parte 1 / Parte 2 + Telegram abajo)
+            // Botones dinámicos según disponibilidad en MediaFire y/o Telegram
             const downloadContainer = document.getElementById('download-buttons-container');
             let mediafireHtml = '';
-            if (game.link2) {
+            if (game.link && game.link2) {
                 mediafireHtml = `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <button onclick="openDownloadModal('${game.link}')" class="xp-btn-action text-xs py-3 flex items-center justify-center gap-2">
                             <i class="fa-solid fa-download"></i> Descargar Parte 1 (MediaFire)
                         </button>
-                        <button onclick="openDownloadModal('${game.link2}')" class="xp-btn-action text-xs py-3 flex items-center justify-center gap-2 bg-gradient-to-bottom from-green-500 to-green-700">
+                        <button onclick="openDownloadModal('${game.link2}')" class="xp-btn-action text-xs py-3 flex items-center justify-center gap-2">
                             <i class="fa-solid fa-download"></i> Descargar Parte 2 (MediaFire)
                         </button>
                     </div>
                 `;
-            } else {
+            } else if (game.link) {
                 mediafireHtml = `
                     <button onclick="openDownloadModal('${game.link}')" class="xp-btn-action text-sm w-full py-3 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-download text-lg"></i> Descargar Portable Directo (MediaFire)
@@ -1142,7 +1340,7 @@
                 `;
             }
 
-            downloadContainer.innerHTML = mediafireHtml + telegramHtml;
+            downloadContainer.innerHTML = (mediafireHtml + telegramHtml) || `<p class="text-xs text-gray-500 italic">Enlaces de descarga próximamente.</p>`;
 
             const shotsContainer = document.getElementById('detail-screenshots');
             if (game.shots && game.shots.length > 0) {
@@ -1160,10 +1358,40 @@
                 }
                 container.innerHTML = Object.keys(data).map(cId => {
                     const c = data[cId];
+                    const repliesObj = c.replies || {};
+                    const repliesHtml = Object.keys(repliesObj).map(rId => {
+                        const r = repliesObj[rId];
+                        return `
+                            <div class="ml-4 mt-1.5 p-2 rounded border ${r.isAdmin ? 'bg-amber-50 border-amber-400' : 'bg-gray-100 border-gray-300'} text-[11px]">
+                                <strong class="${r.isAdmin ? 'text-amber-800' : 'text-blue-900'}">${r.nick}${r.isAdmin ? ' [ADMIN]' : ''}:</strong>
+                                <span class="formatted-text">${r.text}</span>
+                            </div>
+                        `;
+                    }).join('');
+
+                    const replyInputId = `g-reply-input-${cId}`;
+                    const replyBoxId = `g-reply-box-${cId}`;
+                    const adminReplyBtn = window.isAdmin
+                        ? `<button type="button" onclick="toggleReplyBox('${replyBoxId}')" class="text-[10px] font-bold text-amber-800 bg-amber-100 border border-amber-400 px-1.5 py-0.5 rounded mr-1">Responder como Admin</button>`
+                        : `<button type="button" onclick="toggleReplyBox('${replyBoxId}')" class="text-[10px] text-blue-700 underline mr-1">Responder</button>`;
+
                     return `
-                        <div class="bg-white p-2 border border-gray-300 rounded text-xs flex justify-between items-start">
-                            <div><strong>Visitante:</strong> <span class="formatted-text">${c.text}</span></div>
-                            <button onclick="deleteGameComment('${id}', '${cId}')" class="text-red-600 text-[10px]"><i class="fa-solid fa-trash"></i></button>
+                        <div class="bg-white p-2 border border-gray-300 rounded text-xs">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <strong class="${c.isAdmin ? 'text-amber-800' : 'text-blue-900'}">${c.nick || 'Visitante'}${c.isAdmin ? ' [ADMIN]' : ''}:</strong>
+                                    <span class="formatted-text">${c.text}</span>
+                                </div>
+                                <div class="flex items-center shrink-0">
+                                    ${adminReplyBtn}
+                                    <button type="button" onclick="deleteGameComment('${id}', '${cId}')" class="text-red-600 text-[10px]"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                            ${repliesHtml}
+                            <form id="${replyBoxId}" onsubmit="addGameCommentReply(event, '${id}', '${cId}', '${replyInputId}')" class="hidden mt-2 ml-4 flex gap-1.5">
+                                <input type="text" id="${replyInputId}" required placeholder="${window.isAdmin ? 'Escribe respuesta oficial...' : 'Escribe tu respuesta...'}" class="xp-input flex-1 text-[11px]">
+                                <button type="submit" class="xp-btn-std text-[11px]">Enviar</button>
+                            </form>
                         </div>
                     `;
                 }).join('');
@@ -1220,15 +1448,42 @@
         window.closeModal = function(id) { document.getElementById(id).classList.add('hidden'); };
 
         window.renderGuestbook = function() {
-            document.getElementById('guestbook-list').innerHTML = window.guestbook.map(g => `
+            document.getElementById('guestbook-list').innerHTML = window.guestbook.map(g => {
+                const repliesObj = g.replies || {};
+                const repliesHtml = Object.keys(repliesObj).map(rId => {
+                    const r = repliesObj[rId];
+                    return `
+                        <div class="ml-3 mt-1.5 p-1.5 rounded border ${r.isAdmin ? 'bg-amber-50 border-amber-400' : 'bg-gray-100 border-gray-300'} text-[11px]">
+                            <strong class="${r.isAdmin ? 'text-amber-800' : 'text-blue-900'}">${r.nick}${r.isAdmin ? ' [ADMIN]' : ''}:</strong>
+                            <span class="formatted-text">${r.text}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                const replyInputId = `gb-reply-input-${g.id}`;
+                const replyBoxId = `gb-reply-box-${g.id}`;
+                const replyBtn = window.isAdmin
+                    ? `<button type="button" onclick="toggleReplyBox('${replyBoxId}')" class="text-[10px] font-bold text-amber-800 bg-amber-100 border border-amber-400 px-1.5 py-0.5 rounded">Responder como Admin</button>`
+                    : `<button type="button" onclick="toggleReplyBox('${replyBoxId}')" class="text-[10px] text-blue-700 underline">Responder</button>`;
+
+                return `
                 <div class="bg-gray-50 p-2 border border-gray-300 rounded">
                     <div class="flex justify-between items-center text-[10px] text-gray-500">
                         <strong class="text-blue-900">${g.nick}</strong>
-                        <span>${g.date}</span>
+                        <div class="flex items-center gap-2">
+                            <span>${g.date}</span>
+                            ${replyBtn}
+                        </div>
                     </div>
                     <p class="text-xs text-gray-800 mt-1 formatted-text">${g.msg}</p>
+                    ${repliesHtml}
+                    <form id="${replyBoxId}" onsubmit="addGuestbookReply(event, '${g.id}', '${replyInputId}')" class="hidden mt-2 ml-3 flex gap-1.5">
+                        <input type="text" id="${replyInputId}" required placeholder="${window.isAdmin ? 'Responder como Admin...' : 'Escribe una respuesta...'}" class="xp-input flex-1 text-[11px]">
+                        <button type="submit" class="xp-btn-std text-[11px]">Enviar</button>
+                    </form>
                 </div>
-            `).join('');
+                `;
+            }).join('');
         };
 
         window.renderAdminGuestbookList = function() {
@@ -1241,6 +1496,30 @@
                         <p class="text-gray-700 formatted-text">${g.msg}</p>
                     </div>
                     <button onclick="deleteGuestbookComment('${g.id}')" class="xp-btn-std text-red-600 text-xs"><i class="fa-solid fa-trash"></i> Eliminar</button>
+                </div>
+            `).join('');
+        };
+
+        window.renderAdminRequestsList = function() {
+            const container = document.getElementById('admin-requests-list');
+            if (!container) return;
+            if (!window.gameRequests || window.gameRequests.length === 0) {
+                container.innerHTML = `<p class="text-gray-500 italic">No hay pedidos registrados.</p>`;
+                return;
+            }
+            container.innerHTML = window.gameRequests.map(req => `
+                <div class="bg-gray-50 p-2 border border-gray-300 rounded flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <strong class="text-blue-900">${req.title}</strong>
+                        <span class="ml-2 text-[10px] px-1.5 py-0.5 rounded font-bold ${req.status === 'Publicado' ? 'bg-green-200 text-green-900' : 'bg-yellow-200 text-yellow-900'}">${req.status || 'Pendiente'}</span>
+                        <div class="text-[11px] text-gray-700">Correo: <span class="selectable-link select-all">${req.email}</span> (${req.date || ''})</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="toggleRequestStatus('${req.id}', '${req.status || 'Pendiente'}')" class="xp-btn-std text-[11px]">
+                            ${req.status === 'Publicado' ? 'Marcar Pendiente' : 'Marcar Publicado'}
+                        </button>
+                        <button onclick="deleteGameRequest('${req.id}')" class="xp-btn-std text-red-600 text-[11px]"><i class="fa-solid fa-trash"></i></button>
+                    </div>
                 </div>
             `).join('');
         };
@@ -1280,8 +1559,12 @@
             e.preventDefault();
             const pass = document.getElementById('admin-pass-input').value.trim().toLowerCase();
             if (["exitoso", "exito", "admin", "canaima"].includes(pass)) {
+                window.isAdmin = true;
+                document.getElementById('admin-badge').classList.remove('hidden');
                 closeModal('modal-admin-auth');
                 document.getElementById('admin-pass-input').value = "";
+                renderGuestbook();
+                if (window.currentGameDetailId) openGameDetail(window.currentGameDetailId);
                 openAdminPanel();
             } else { alert("Acceso denegado."); }
         };
@@ -1291,6 +1574,7 @@
             renderAdminNewsList();
             renderAdminDonateList();
             renderAdminGuestbookList();
+            renderAdminRequestsList();
             document.getElementById('admin-hero-mascot').value = window.heroSettings.mascotUrl;
             document.getElementById('admin-hero-bg').value = window.heroSettings.bgUrl;
             document.getElementById('admin-hero-youtube').value = window.heroSettings.youtubeUrl || '';
@@ -1299,7 +1583,7 @@
         };
 
         window.switchAdminTab = function(tab) {
-            ['games', 'hero', 'news', 'donate', 'comments'].forEach(t => {
+            ['games', 'hero', 'news', 'donate', 'comments', 'requests'].forEach(t => {
                 document.getElementById(`admin-tab-${t}`).classList.add('hidden');
                 document.getElementById(`tab-btn-${t}`).classList.remove('active');
             });
@@ -1310,12 +1594,13 @@
         window.renderAdminGamesList = function() {
             document.getElementById('admin-games-list').innerHTML = window.games.map(g => {
                 const cats = getGameCategories(g);
+                const disp = [g.link ? (g.link2 ? 'MF 2 Partes' : 'MF') : '', g.telegramLink ? 'TG' : ''].filter(Boolean).join(' + ') || 'Sin enlace';
                 return `
                 <tr>
                     <td class="p-2"><img src="${g.img}" class="w-8 h-10 object-contain bg-black rounded"></td>
                     <td class="p-2 font-bold">${g.title}</td>
                     <td class="p-2">${cats.join(', ')}</td>
-                    <td class="p-2">${g.link2 ? '2 Partes' : '1 Parte'}${g.telegramLink ? ' + TG' : ''}</td>
+                    <td class="p-2">${disp}</td>
                     <td class="p-2 text-center">
                         <button onclick="editGame('${g.id}')" class="xp-btn-std text-[10px]"><i class="fa-solid fa-pen"></i></button>
                         <button onclick="deleteGame('${g.id}')" class="xp-btn-std text-[10px] text-red-600"><i class="fa-solid fa-trash"></i></button>
@@ -1339,7 +1624,7 @@
             document.getElementById('admin-game-year').value = g.year;
             document.getElementById('admin-game-size').value = g.size;
             document.getElementById('admin-game-img').value = g.img;
-            document.getElementById('admin-game-link').value = g.link;
+            document.getElementById('admin-game-link').value = g.link || '';
             document.getElementById('admin-game-link2').value = g.link2 || '';
             document.getElementById('admin-game-telegram').value = g.telegramLink || '';
             document.getElementById('admin-game-shots').value = g.shots ? g.shots.join(', ') : '';
