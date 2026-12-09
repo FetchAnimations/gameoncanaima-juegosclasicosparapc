@@ -72,8 +72,13 @@
             cursor: pointer;
         }
 
-        .xp-button-close:hover {
+        .xp-button-close:hover:not(:disabled) {
             filter: brightness(1.2);
+        }
+
+        .xp-button-close:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         .xp-btn-std {
@@ -90,9 +95,14 @@
             gap: 6px;
         }
 
-        .xp-btn-std:hover {
+        .xp-btn-std:hover:not(:disabled) {
             border-color: #e3a21a;
             box-shadow: 0 0 3px #e3a21a;
+        }
+
+        .xp-btn-std:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
         }
 
         .xp-btn-action {
@@ -260,6 +270,7 @@
             <div class="flex gap-2 flex-wrap">
                 <button onclick="showSection('home')" class="xp-btn-std"><i class="fa-solid fa-house text-blue-600"></i> Inicio</button>
                 <button onclick="scrollToCatalogue()" class="xp-btn-std"><i class="fa-solid fa-list text-green-600"></i> Catálogo</button>
+                <button onclick="scrollToVaultSection()" class="xp-btn-std font-bold text-red-700"><i class="fa-solid fa-rocket text-red-600"></i> GameOnVault</button>
                 <button onclick="openDonateModal()" class="xp-btn-std"><i class="fa-solid fa-mug-hot text-amber-600"></i> Apoyar Proyecto</button>
                 <a id="top-youtube-btn" href="https://youtube.com" target="_blank" rel="noopener" class="xp-btn-std text-red-700 font-bold"><i class="fa-brands fa-youtube text-red-600"></i> Canal YouTube</a>
             </div>
@@ -278,7 +289,7 @@
             <section class="xp-window">
                 <div class="xp-titlebar">
                     <span><i class="fa-solid fa-desktop mr-1"></i> Bienvenidos a GameOnCanaima</span>
-                    <span class="text-xs">v4.2 MediaFire, Telegram & Buzón</span>
+                    <span class="text-xs">v4.3 MediaFire, Telegram & GameOnVault</span>
                 </div>
                 <div class="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
                     <div class="md:col-span-2 space-y-3">
@@ -293,12 +304,59 @@
                         <div class="flex flex-wrap gap-2 pt-2">
                             <span class="text-xs bg-green-100 text-green-800 border border-green-400 px-2 py-1 rounded-sm"><i class="fa-solid fa-check"></i> MediaFire & Telegram</span>
                             <span class="text-xs bg-blue-100 text-blue-800 border border-blue-400 px-2 py-1 rounded-sm"><i class="fa-solid fa-microchip"></i> Bajo Consumo RAM</span>
+                            <button onclick="openVaultIntroModal()" class="text-xs bg-red-100 text-red-900 border border-red-400 px-2 py-1 rounded-sm font-bold hover:bg-red-200 cursor-pointer">
+                                <i class="fa-solid fa-images"></i> Ver Capturas GameOnVault
+                            </button>
                         </div>
                     </div>
                     <div class="bg-gray-100 p-3 border-2 border-gray-400 rounded text-center">
                         <img id="mascot-img" src="https://picsum.photos/id/237/300/200" alt="Mascota" class="w-full h-36 object-cover border border-gray-300 rounded mb-2">
                         <p class="text-xs font-bold text-gray-700">¿Quieres revivir tu vieja pc?</p>
                         <p class="text-[11px] text-gray-500">Has llegado al lugar correcto :D.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN DEDICADA GAMEONVAULT -->
+            <section id="vault-section" class="xp-window">
+                <div class="xp-titlebar">
+                    <span><i class="fa-solid fa-rocket text-yellow-300 mr-1"></i> GameOnVault - Launcher & Descargador Ligero</span>
+                    <span id="vault-version-badge" class="text-[11px] bg-red-700 px-2 py-0.5 rounded font-mono">v0.2.0</span>
+                </div>
+                <div class="p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center bg-[#ece9d8]">
+                    <div class="lg:col-span-2 space-y-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">LAUNCHER OFICIAL</span>
+                            <span id="vault-weight-badge" class="bg-blue-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">~2 MB Peso / ~2 MB RAM</span>
+                            <span class="bg-green-700 text-white text-[10px] font-bold px-2 py-0.5 rounded">32/64-bit • Hasta XP</span>
+                        </div>
+                        <h2 id="vault-title-display" class="text-xl md:text-2xl font-extrabold text-blue-950">GameOnVault Launcher</h2>
+                        <p id="vault-desc-display" class="text-xs md:text-sm text-gray-800 leading-relaxed formatted-text">
+                            Cliente de escritorio ultra ligero sincronizado con el catálogo web. Permite descargar directo desde MediaFire sin abrir pestañas, saltar a Telegram si no hay enlace directo y administrar tu biblioteca local fácilmente.
+                        </p>
+                        <div class="bg-white border border-gray-400 rounded p-2.5 text-xs space-y-1">
+                            <div class="font-bold text-blue-900"><i class="fa-solid fa-clipboard-list"></i> Notas de la versión:</div>
+                            <p id="vault-notes-display" class="text-gray-700 text-[11px] formatted-text">v0.2.0 en desarrollo activo: scraping en vivo desde la web, gestor de descargas integrado, selector de ejecutable y puente a Telegram.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <a id="vault-download-btn" href="https://t.me/GameOnCanaimaOFICIAL" target="_blank" rel="noopener" class="xp-btn-action text-xs inline-flex items-center gap-2">
+                                <i class="fa-solid fa-download"></i> Descargar GameOnVault
+                            </a>
+                            <button onclick="openVaultIntroModal()" class="xp-btn-std text-xs">
+                                <i class="fa-solid fa-eye text-blue-700"></i> Ver Galería de Capturas
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-gray-900 p-3 border-2 border-gray-600 rounded text-white space-y-2">
+                        <div class="flex items-center justify-between text-[11px] text-gray-300">
+                            <span class="font-bold text-amber-400"><i class="fa-solid fa-photo-film"></i> Vista Previa</span>
+                            <span id="vault-card-counter">1 / 6</span>
+                        </div>
+                        <img id="vault-section-preview" src="https://picsum.photos/id/1060/640/360" alt="Captura GameOnVault" class="w-full h-44 object-cover rounded border border-gray-700">
+                        <div class="flex justify-between gap-2">
+                            <button type="button" onclick="stepVaultPreview(-1)" class="xp-btn-std text-[11px] flex-1 justify-center"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+                            <button type="button" onclick="stepVaultPreview(1)" class="xp-btn-std text-[11px] flex-1 justify-center">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -409,6 +467,34 @@
                     <div id="no-results" class="hidden p-8 text-center bg-yellow-50 border-2 border-dashed border-yellow-400 rounded space-y-3">
                         <i class="fa-solid fa-ghost text-4xl text-amber-500"></i>
                         <h3 class="text-base font-bold text-gray-800">No se encontraron juegos</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CRÉDITOS & COLABORACIÓN -->
+            <section class="xp-window">
+                <div class="xp-titlebar">
+                    <span><i class="fa-solid fa-users-gear text-yellow-300 mr-1"></i> Créditos & Desarrollo de GameOnVault</span>
+                    <span class="text-[11px]">Comunidad</span>
+                </div>
+                <div class="p-4 bg-[#ece9d8] text-xs space-y-3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3 border border-gray-400 rounded space-y-1.5">
+                            <div class="font-bold text-blue-900 text-sm"><i class="fa-solid fa-code text-blue-600"></i> Fetch — GameOnCanaima</div>
+                            <p class="text-gray-700">Curación, empaquetado portable para PCs de bajos recursos, mantenimiento de la web y el ecosistema de preservación.</p>
+                        </div>
+                        <div class="bg-white p-3 border border-gray-400 rounded space-y-2">
+                            <div class="font-bold text-blue-900 text-sm"><i class="fa-solid fa-handshake-angle text-amber-600"></i> RG42X — Colaborador del Launcher</div>
+                            <p class="text-gray-700">Apoyo clave en la actualización y lavado de cara de <strong>GameOnVault</strong>. ¡Seguiremos actualizando el launcher con nuevas mejoras!</p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <a href="https://rg42x.com/findme" target="_blank" rel="noopener" class="xp-btn-std text-xs font-bold text-blue-900">
+                                    <i class="fa-solid fa-globe text-blue-600"></i> Web de RG42X
+                                </a>
+                                <a href="https://t.me/GameOnCanaimaOFICIAL" target="_blank" rel="noopener" class="xp-btn-telegram text-xs inline-flex items-center gap-1.5">
+                                    <i class="fa-brands fa-telegram"></i> Canal Telegram
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -534,6 +620,70 @@
         <span class="text-xs font-bold hidden sm:inline">Telegram</span>
     </a>
 
+    <!-- POP-UP INTRO SKIPEABLE (5s) DE GAMEONVAULT -->
+    <div id="modal-vault-intro" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-3 md:p-4">
+        <div class="xp-window max-w-2xl w-full">
+            <div class="xp-titlebar">
+                <span><i class="fa-solid fa-rocket text-yellow-300 mr-1"></i> ¡Nuevo Launcher / Descargador: GameOnVault!</span>
+                <button id="vault-close-x" onclick="closeVaultIntroModal()" disabled class="xp-button-close" title="Espera 5 segundos para saltar">X</button>
+            </div>
+            <div class="p-4 space-y-3 bg-[#ece9d8] text-xs">
+                <div class="flex flex-wrap justify-between items-center gap-2 bg-blue-50 border border-blue-300 px-3 py-2 rounded">
+                    <div>
+                        <strong class="text-blue-950 text-sm">GameOnVault v0.2.0</strong>
+                        <span class="ml-2 text-[11px] text-gray-700">Descarga local MediaFire • Puente Telegram • ~2 MB</span>
+                    </div>
+                    <span id="vault-skip-timer" class="bg-amber-200 text-amber-950 font-bold px-2 py-0.5 rounded text-[11px]">
+                        Saltar disponible en 5s...
+                    </span>
+                </div>
+
+                <div class="bg-gray-900 p-2 rounded border border-gray-600 space-y-2">
+                    <img id="vault-modal-img" src="" alt="Captura del launcher GameOnVault" class="w-full max-h-80 object-contain mx-auto rounded bg-black">
+                    <div class="flex items-center justify-between text-white px-1">
+                        <button type="button" onclick="stepVaultModalSlide(-1)" class="xp-btn-std text-[11px]"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+                        <span id="vault-modal-caption" class="text-[11px] text-amber-300 font-bold text-center">Captura 1 de 6</span>
+                        <button type="button" onclick="stepVaultModalSlide(1)" class="xp-btn-std text-[11px]">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-gray-300">
+                    <button type="button" onclick="closeVaultIntroModal(); scrollToVaultSection();" class="xp-btn-action text-xs">
+                        <i class="fa-solid fa-download mr-1"></i> Ir a Descarga del Launcher
+                    </button>
+                    <button id="vault-skip-btn" type="button" onclick="closeVaultIntroModal()" disabled class="xp-btn-std text-xs font-bold">
+                        <i class="fa-solid fa-forward-step"></i> Saltar (5)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- POP-UP EDITABLE DESDE ADMIN AL CARGAR -->
+    <div id="modal-admin-popup" class="fixed inset-0 bg-black/65 z-50 hidden flex items-center justify-center p-4">
+        <div class="xp-window max-w-lg w-full">
+            <div class="xp-titlebar">
+                <span id="admin-popup-title"><i class="fa-solid fa-bullhorn text-yellow-300 mr-1"></i> Aviso</span>
+                <button onclick="closeAdminPopupModal()" class="xp-button-close">X</button>
+            </div>
+            <div class="p-4 space-y-3 bg-[#ece9d8] text-xs">
+                <img id="admin-popup-img" src="" alt="Aviso" class="hidden w-full max-h-56 object-contain rounded border border-gray-400 bg-white">
+                <div id="admin-popup-msg" class="bg-white p-3 border border-gray-400 rounded text-gray-800 formatted-text"></div>
+                <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-gray-300">
+                    <span id="admin-popup-step" class="text-[11px] text-gray-600 font-mono"></span>
+                    <div class="flex gap-2">
+                        <a id="admin-popup-link-btn" href="#" target="_blank" rel="noopener" class="hidden xp-btn-action text-xs">
+                            <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> <span id="admin-popup-link-label">Abrir enlace</span>
+                        </a>
+                        <button type="button" onclick="nextAdminPopupOrClose()" class="xp-btn-std text-xs font-bold">
+                            Siguiente / Cerrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL DISCLAIMER MEDIAFIRE + PARTES -->
     <div id="modal-disclaimer" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
         <div class="xp-window max-w-lg w-full">
@@ -615,6 +765,8 @@
             
             <div class="flex border-b border-gray-400 bg-gray-200 px-2 pt-2 gap-1 text-xs flex-wrap">
                 <button onclick="switchAdminTab('games')" id="tab-btn-games" class="tab-btn active">Juegos</button>
+                <button onclick="switchAdminTab('vault')" id="tab-btn-vault" class="tab-btn">GameOnVault</button>
+                <button onclick="switchAdminTab('popups')" id="tab-btn-popups" class="tab-btn">Pop-ups</button>
                 <button onclick="switchAdminTab('hero')" id="tab-btn-hero" class="tab-btn">Ajustes & YouTube</button>
                 <button onclick="switchAdminTab('news')" id="tab-btn-news" class="tab-btn">Noticias</button>
                 <button onclick="switchAdminTab('donate')" id="tab-btn-donate" class="tab-btn">Donaciones</button>
@@ -699,6 +851,78 @@
                             <tbody id="admin-games-list" class="divide-y divide-gray-200"></tbody>
                         </table>
                     </div>
+                </div>
+
+                <!-- TAB GAMEONVAULT -->
+                <div id="admin-tab-vault" class="hidden space-y-4">
+                    <form onsubmit="saveVaultSettings(event)" class="bg-white p-3 border border-gray-400 rounded space-y-3 text-xs">
+                        <h4 class="font-bold text-blue-900 border-b pb-1"><i class="fa-solid fa-rocket"></i> Área de Descarga GameOnVault (Editable)</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold">Título del Launcher:</label>
+                                <input type="text" id="admin-vault-title" required class="xp-input w-full">
+                            </div>
+                            <div>
+                                <label class="block font-bold">Versión:</label>
+                                <input type="text" id="admin-vault-version" required class="xp-input w-full" placeholder="Ej: v0.2.0">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold">URL de Descarga Directa (MediaFire / GitHub / Telegram):</label>
+                            <input type="url" id="admin-vault-url" required class="xp-input w-full" placeholder="https://...">
+                        </div>
+                        <div>
+                            <label class="block font-bold">Descripción:</label>
+                            <textarea id="admin-vault-desc" rows="2" required class="xp-input w-full formatted-text"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-bold">Notas de la Versión / Changelog:</label>
+                            <textarea id="admin-vault-notes" rows="2" class="xp-input w-full formatted-text"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-bold">URLs de Capturas del Launcher (separadas por coma):</label>
+                            <textarea id="admin-vault-shots" rows="2" class="xp-input w-full" placeholder="https://..., https://..."></textarea>
+                        </div>
+                        <button type="submit" class="xp-btn-action text-xs"><i class="fa-solid fa-floppy-disk mr-1"></i> Guardar Ajustes de GameOnVault</button>
+                    </form>
+                </div>
+
+                <!-- TAB POP-UPS -->
+                <div id="admin-tab-popups" class="hidden space-y-4">
+                    <form onsubmit="addAdminPopup(event)" class="bg-white p-3 border border-gray-400 rounded space-y-2.5 text-xs">
+                        <h4 class="font-bold text-blue-900 border-b pb-1"><i class="fa-solid fa-bullhorn"></i> Nuevo Pop-up al Cargar la Página</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold">Título:</label>
+                                <input type="text" id="admin-popup-input-title" required class="xp-input w-full" placeholder="Ej: ¡Nueva tanda de clásicos!">
+                            </div>
+                            <div>
+                                <label class="block font-bold">URL Imagen (Opcional):</label>
+                                <input type="url" id="admin-popup-input-img" class="xp-input w-full" placeholder="https://...">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold">Mensaje:</label>
+                            <textarea id="admin-popup-input-msg" rows="2" required class="xp-input w-full formatted-text"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold">URL Botón Enlace (Opcional):</label>
+                                <input type="url" id="admin-popup-input-link" class="xp-input w-full" placeholder="https://...">
+                            </div>
+                            <div>
+                                <label class="block font-bold">Texto del Botón (Opcional):</label>
+                                <input type="text" id="admin-popup-input-link-label" class="xp-input w-full" placeholder="Ej: Ver más">
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="admin-popup-input-active" checked>
+                            <span class="font-bold">Activo al cargar la página</span>
+                        </label>
+                        <button type="submit" class="xp-btn-action text-xs"><i class="fa-solid fa-plus mr-1"></i> Crear Pop-up</button>
+                    </form>
+
+                    <div id="admin-popups-list" class="space-y-2"></div>
                 </div>
 
                 <!-- TAB HERO, YOUTUBE & COVER BG -->
@@ -798,7 +1022,8 @@
             "Acción", "Aventura", "Disparos", "Carreras", "Rol (RPG)",
             "Estrategia", "Simulación", "Deportes", "Puzle", "Plataformas",
             "Lucha", "MMO", "Indie", "Arcade", "Casual",
-            "Familiar", "Juegos de Mesa", "Educativo", "Cartas"
+            "Familiar", "Juegos de Mesa", "Educativo", "Cartas",
+            "Survival Horror"
         ];
 
         window.games = [];
@@ -806,7 +1031,9 @@
         window.donations = [];
         window.guestbook = [];
         window.gameRequests = [];
+        window.sitePopups = [];
         window.isAdmin = false;
+
         window.heroSettings = {
             mascotUrl: "https://picsum.photos/id/237/300/200",
             bgUrl: "https://picsum.photos/id/1064/1920/1080",
@@ -814,9 +1041,29 @@
             coverBgUrl: ""
         };
 
+        window.vaultSettings = {
+            title: "GameOnVault Launcher",
+            version: "v0.2.0",
+            downloadUrl: "https://t.me/GameOnCanaimaOFICIAL",
+            desc: "Cliente de escritorio ultra ligero sincronizado con el catálogo web. Permite descargar directo desde MediaFire sin abrir pestañas, saltar a Telegram si no hay enlace directo y administrar tu biblioteca local fácilmente.",
+            notes: "v0.2.0 en desarrollo activo: scraping en vivo desde la web, gestor de descargas integrado, selector de ejecutable y puente a Telegram.",
+            screenshots: [
+                "https://picsum.photos/id/1060/800/450",
+                "https://picsum.photos/id/1061/800/450",
+                "https://picsum.photos/id/1062/800/450"
+            ]
+        };
+
         window.activeGenreFilter = "TODOS";
         window.currentGameDetailId = null;
         window.secretKeyBuffer = "";
+        window.vaultSlideIdx = 0;
+        window.vaultSkipCountdown = 5;
+        window.vaultSkipInterval = null;
+        window.vaultIntroShownOnce = false;
+        window.activePopupQueue = [];
+        window.activePopupIdx = 0;
+        window.adminPopupsLoaded = false;
 
         window.getGameCategories = function(game) {
             if (Array.isArray(game.categories) && game.categories.length > 0) {
@@ -832,6 +1079,205 @@
             return safeText.replace(urlRegex, function(url) {
                 return '<span class="selectable-link select-all">' + url + '</span>';
             });
+        };
+
+        // POP-UP INTRO SKIPEABLE (5s) DE GAMEONVAULT
+        window.openVaultIntroModal = function() {
+            const shots = (window.vaultSettings.screenshots && window.vaultSettings.screenshots.length > 0)
+                ? window.vaultSettings.screenshots
+                : ["https://picsum.photos/id/1060/800/450"];
+            window.vaultSlideIdx = 0;
+            updateVaultModalSlide(shots);
+
+            const modal = document.getElementById('modal-vault-intro');
+            const skipBtn = document.getElementById('vault-skip-btn');
+            const closeX = document.getElementById('vault-close-x');
+            const timerBadge = document.getElementById('vault-skip-timer');
+
+            clearInterval(window.vaultSkipInterval);
+            window.vaultSkipCountdown = 5;
+            skipBtn.disabled = true;
+            closeX.disabled = true;
+            skipBtn.innerHTML = `<i class="fa-solid fa-forward-step"></i> Saltar (${window.vaultSkipCountdown})`;
+            timerBadge.innerText = `Saltar disponible en ${window.vaultSkipCountdown}s...`;
+
+            modal.classList.remove('hidden');
+
+            window.vaultSkipInterval = setInterval(() => {
+                window.vaultSkipCountdown -= 1;
+                if (window.vaultSkipCountdown > 0) {
+                    skipBtn.innerHTML = `<i class="fa-solid fa-forward-step"></i> Saltar (${window.vaultSkipCountdown})`;
+                    timerBadge.innerText = `Saltar disponible en ${window.vaultSkipCountdown}s...`;
+                } else {
+                    clearInterval(window.vaultSkipInterval);
+                    skipBtn.disabled = false;
+                    closeX.disabled = false;
+                    skipBtn.innerHTML = `<i class="fa-solid fa-forward-step"></i> Saltar ahora`;
+                    timerBadge.innerText = `Ya puedes saltar`;
+                    timerBadge.className = "bg-green-200 text-green-950 font-bold px-2 py-0.5 rounded text-[11px]";
+                }
+            }, 1000);
+        };
+
+        function updateVaultModalSlide(shots) {
+            const imgEl = document.getElementById('vault-modal-img');
+            const capEl = document.getElementById('vault-modal-caption');
+            imgEl.src = shots[window.vaultSlideIdx];
+            capEl.innerText = `Captura ${window.vaultSlideIdx + 1} de ${shots.length}`;
+        }
+
+        window.stepVaultModalSlide = function(delta) {
+            const shots = (window.vaultSettings.screenshots && window.vaultSettings.screenshots.length > 0)
+                ? window.vaultSettings.screenshots
+                : ["https://picsum.photos/id/1060/800/450"];
+            window.vaultSlideIdx = (window.vaultSlideIdx + delta + shots.length) % shots.length;
+            updateVaultModalSlide(shots);
+        };
+
+        window.closeVaultIntroModal = function() {
+            clearInterval(window.vaultSkipInterval);
+            document.getElementById('modal-vault-intro').classList.add('hidden');
+            startAdminPopupQueueIfAny();
+        };
+
+        // POP-UPS EDITABLES DESDE ADMIN
+        function startAdminPopupQueueIfAny() {
+            const vaultModal = document.getElementById('modal-vault-intro');
+            if (vaultModal && !vaultModal.classList.contains('hidden')) return;
+            if (!window.activePopupQueue || window.activePopupQueue.length === 0) return;
+            if (window.activePopupIdx >= window.activePopupQueue.length) return;
+
+            const p = window.activePopupQueue[window.activePopupIdx];
+            document.getElementById('admin-popup-title').innerHTML = `<i class="fa-solid fa-bullhorn text-yellow-300 mr-1"></i> ${p.title || 'Aviso'}`;
+            document.getElementById('admin-popup-msg').innerHTML = formatLinksAndNewlines(p.msg || '');
+            document.getElementById('admin-popup-step').innerText = `Aviso ${window.activePopupIdx + 1} de ${window.activePopupQueue.length}`;
+
+            const imgEl = document.getElementById('admin-popup-img');
+            if (p.img) {
+                imgEl.src = p.img;
+                imgEl.classList.remove('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+            }
+
+            const linkBtn = document.getElementById('admin-popup-link-btn');
+            if (p.link) {
+                linkBtn.href = p.link;
+                document.getElementById('admin-popup-link-label').innerText = p.linkLabel || 'Abrir enlace';
+                linkBtn.classList.remove('hidden');
+            } else {
+                linkBtn.classList.add('hidden');
+            }
+
+            document.getElementById('modal-admin-popup').classList.remove('hidden');
+        }
+
+        window.nextAdminPopupOrClose = function() {
+            window.activePopupIdx += 1;
+            if (window.activePopupIdx < window.activePopupQueue.length) {
+                startAdminPopupQueueIfAny();
+            } else {
+                closeAdminPopupModal();
+            }
+        };
+
+        window.closeAdminPopupModal = function() {
+            document.getElementById('modal-admin-popup').classList.add('hidden');
+        };
+
+        window.addAdminPopup = function(e) {
+            e.preventDefault();
+            const title = document.getElementById('admin-popup-input-title').value.trim();
+            const img = document.getElementById('admin-popup-input-img').value.trim();
+            const msg = document.getElementById('admin-popup-input-msg').value.trim();
+            const link = document.getElementById('admin-popup-input-link').value.trim();
+            const linkLabel = document.getElementById('admin-popup-input-link-label').value.trim();
+            const active = document.getElementById('admin-popup-input-active').checked;
+
+            push(ref(db, 'sitePopups'), { title, img, msg, link, linkLabel, active, createdAt: Date.now() });
+            document.getElementById('admin-popup-input-title').value = "";
+            document.getElementById('admin-popup-input-img').value = "";
+            document.getElementById('admin-popup-input-msg').value = "";
+            document.getElementById('admin-popup-input-link').value = "";
+            document.getElementById('admin-popup-input-link-label').value = "";
+            document.getElementById('admin-popup-input-active').checked = true;
+        };
+
+        window.togglePopupActive = function(id, currentActive) {
+            set(ref(db, `sitePopups/${id}/active`), !currentActive);
+        };
+
+        window.deleteAdminPopup = function(id) {
+            if (confirm("¿Eliminar este pop-up?")) remove(ref(db, `sitePopups/${id}`));
+        };
+
+        window.renderAdminPopupsList = function() {
+            const container = document.getElementById('admin-popups-list');
+            if (!container) return;
+            if (!window.sitePopups || window.sitePopups.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-600 italic">No hay pop-ups configurados.</p>`;
+                return;
+            }
+            container.innerHTML = window.sitePopups.map(p => `
+                <div class="bg-white p-2 border border-gray-300 rounded flex flex-wrap justify-between items-center gap-2 text-xs">
+                    <div>
+                        <strong class="text-blue-900">${p.title}</strong>
+                        <span class="ml-2 text-[10px] px-1.5 py-0.5 rounded font-bold ${p.active ? 'bg-green-200 text-green-900' : 'bg-gray-200 text-gray-700'}">${p.active ? 'ACTIVO' : 'INACTIVO'}</span>
+                        <p class="text-gray-700 text-[11px] formatted-text mt-0.5">${p.msg}</p>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="togglePopupActive('${p.id}', ${!!p.active})" class="xp-btn-std text-[11px]">${p.active ? 'Desactivar' : 'Activar'}</button>
+                        <button onclick="deleteAdminPopup('${p.id}')" class="xp-btn-std text-[11px] text-red-600"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        // SECCIÓN GAMEONVAULT
+        window.applyVaultSettings = function() {
+            const v = window.vaultSettings || {};
+            document.getElementById('vault-title-display').innerText = v.title || "GameOnVault Launcher";
+            document.getElementById('vault-version-badge').innerText = v.version || "v0.2.0";
+            document.getElementById('vault-desc-display').innerHTML = formatLinksAndNewlines(v.desc || "");
+            document.getElementById('vault-notes-display').innerHTML = formatLinksAndNewlines(v.notes || "");
+            document.getElementById('vault-download-btn').href = v.downloadUrl || "https://t.me/GameOnCanaimaOFICIAL";
+
+            const shots = (v.screenshots && v.screenshots.length > 0)
+                ? v.screenshots
+                : ["https://picsum.photos/id/1060/800/450"];
+            window.vaultSlideIdx = window.vaultSlideIdx % shots.length;
+            document.getElementById('vault-section-preview').src = shots[window.vaultSlideIdx];
+            document.getElementById('vault-card-counter').innerText = `${window.vaultSlideIdx + 1} / ${shots.length}`;
+        };
+
+        window.stepVaultPreview = function(delta) {
+            const shots = (window.vaultSettings.screenshots && window.vaultSettings.screenshots.length > 0)
+                ? window.vaultSettings.screenshots
+                : ["https://picsum.photos/id/1060/800/450"];
+            window.vaultSlideIdx = (window.vaultSlideIdx + delta + shots.length) % shots.length;
+            document.getElementById('vault-section-preview').src = shots[window.vaultSlideIdx];
+            document.getElementById('vault-card-counter').innerText = `${window.vaultSlideIdx + 1} / ${shots.length}`;
+        };
+
+        window.scrollToVaultSection = function() {
+            showSection('home');
+            document.getElementById('vault-section').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.saveVaultSettings = function(e) {
+            e.preventDefault();
+            const title = document.getElementById('admin-vault-title').value.trim();
+            const version = document.getElementById('admin-vault-version').value.trim();
+            const downloadUrl = document.getElementById('admin-vault-url').value.trim();
+            const desc = document.getElementById('admin-vault-desc').value.trim();
+            const notes = document.getElementById('admin-vault-notes').value.trim();
+            const shotsRaw = document.getElementById('admin-vault-shots').value.trim();
+            const screenshots = shotsRaw
+                ? shotsRaw.split(',').map(s => s.trim()).filter(Boolean)
+                : (window.vaultSettings.screenshots || []);
+
+            set(ref(db, 'launcherSettings'), { title, version, downloadUrl, desc, notes, screenshots })
+                .then(() => alert("¡Ajustes de GameOnVault guardados!"));
         };
 
         // LISTENERS DE FIREBASE
@@ -877,6 +1323,23 @@
             const data = snapshot.val();
             if (data) window.heroSettings = data;
             applyHeroSettings();
+        });
+
+        onValue(ref(db, 'launcherSettings'), (snapshot) => {
+            const data = snapshot.val();
+            if (data) window.vaultSettings = { ...window.vaultSettings, ...data };
+            applyVaultSettings();
+        });
+
+        onValue(ref(db, 'sitePopups'), (snapshot) => {
+            const data = snapshot.val();
+            window.sitePopups = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })) : [];
+            window.activePopupQueue = window.sitePopups.filter(p => p.active);
+            renderAdminPopupsList();
+            if (!window.adminPopupsLoaded) {
+                window.adminPopupsLoaded = true;
+                startAdminPopupQueueIfAny();
+            }
         });
 
         // CRUD & GUARDAR JUEGOS
@@ -1241,7 +1704,6 @@
 
         window.renderFeatured = function() {
             if (!window.games || window.games.length === 0) return;
-            // Si algún juego supera las 29 descargas (ej. DOOM con 30+), toma el más descargado
             const sortedByDownloads = [...window.games].sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
             const topGame = sortedByDownloads[0];
             const fg = (topGame && (topGame.downloads || 0) >= 30) ? topGame : window.games[0];
@@ -1309,7 +1771,6 @@
             document.getElementById('box-front-img').style.backgroundImage = `url('${game.img}')`;
             document.getElementById('box-spine-text').innerText = game.title.substring(0, 15).toUpperCase();
 
-            // Botones dinámicos según disponibilidad en MediaFire y/o Telegram
             const downloadContainer = document.getElementById('download-buttons-container');
             let mediafireHtml = '';
             if (game.link && game.link2) {
@@ -1571,6 +2032,7 @@
 
         window.openAdminPanel = function() {
             renderAdminGamesList();
+            renderAdminPopupsList();
             renderAdminNewsList();
             renderAdminDonateList();
             renderAdminGuestbookList();
@@ -1579,11 +2041,19 @@
             document.getElementById('admin-hero-bg').value = window.heroSettings.bgUrl;
             document.getElementById('admin-hero-youtube').value = window.heroSettings.youtubeUrl || '';
             document.getElementById('admin-cover-bg').value = window.heroSettings.coverBgUrl || '';
+
+            document.getElementById('admin-vault-title').value = window.vaultSettings.title || '';
+            document.getElementById('admin-vault-version').value = window.vaultSettings.version || '';
+            document.getElementById('admin-vault-url').value = window.vaultSettings.downloadUrl || '';
+            document.getElementById('admin-vault-desc').value = window.vaultSettings.desc || '';
+            document.getElementById('admin-vault-notes').value = window.vaultSettings.notes || '';
+            document.getElementById('admin-vault-shots').value = (window.vaultSettings.screenshots || []).join(', ');
+
             document.getElementById('modal-admin-panel').classList.remove('hidden');
         };
 
         window.switchAdminTab = function(tab) {
-            ['games', 'hero', 'news', 'donate', 'comments', 'requests'].forEach(t => {
+            ['games', 'vault', 'popups', 'hero', 'news', 'donate', 'comments', 'requests'].forEach(t => {
                 document.getElementById(`admin-tab-${t}`).classList.add('hidden');
                 document.getElementById(`tab-btn-${t}`).classList.remove('active');
             });
@@ -1694,6 +2164,12 @@
             setup3DBoxEffect();
             setupSecretListener();
             setupStarRatingEvents();
+            applyVaultSettings();
+
+            if (!window.vaultIntroShownOnce) {
+                window.vaultIntroShownOnce = true;
+                openVaultIntroModal();
+            }
         };
     </script>
 </body>
