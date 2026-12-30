@@ -1,12 +1,2171 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=https://workers.dev">
-  <link rel="canonical" href="https://workers.dev">
-  <title>Moviendo a GameOnCanaima Oficial...</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameOnCanaima - Preservación de Juegos Clásicos</title>
+    <!-- Favicon Retro PC / Windows XP -->
+    <link rel="icon" type="image/png" href="https://www.rw-designer.com/icon-image/18835-256x256x4.png">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --xp-blue-dark: #003399;
+            --xp-blue-main: #0058e6;
+            --xp-blue-light: #3a93ff;
+            --xp-taskbar: #245edb;
+            --xp-bg: #5a7edc;
+            --xp-window-bg: #ece9d8;
+            --xp-border-dark: #716f64;
+            --xp-border-light: #ffffff;
+            --xp-orange: #ff7700;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Verdana', sans-serif;
+            background-color: #3b62b1;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            min-height: 100vh;
+            color: #000;
+            user-select: none;
+        }
+
+        .xp-window {
+            background-color: var(--xp-window-bg);
+            border: 3px solid #0055ea;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .xp-titlebar {
+            background: linear-gradient(to bottom, #0058e6 0%, #003bbf 12%, #0055ea 85%, #002d9c 100%);
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 1px #000;
+            padding: 4px 8px;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .xp-button-close {
+            background: linear-gradient(to bottom, #e76d54 0%, #d83112 50%, #b81700 100%);
+            border: 1px solid #fff;
+            border-radius: 3px;
+            width: 21px;
+            height: 21px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        .xp-button-close:hover:not(:disabled) {
+            filter: brightness(1.2);
+        }
+
+        .xp-button-close:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .xp-btn-std {
+            background: linear-gradient(to bottom, #ffffff 0%, #ece9d8 86%, #d8d4c0 100%);
+            border: 1px solid #7f9db9;
+            border-radius: 3px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: #000;
+            cursor: pointer;
+            box-shadow: 1px 1px 0px #fff inset;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .xp-btn-std:hover:not(:disabled) {
+            border-color: #e3a21a;
+            box-shadow: 0 0 3px #e3a21a;
+        }
+
+        .xp-btn-std:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .xp-btn-action {
+            background: linear-gradient(to bottom, #ff9429 0%, #e85d00 50%, #c43800 100%);
+            color: white;
+            border: 1px solid #7d2200;
+            font-weight: bold;
+            text-shadow: 1px 1px 1px #000;
+            border-radius: 4px;
+            padding: 6px 16px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .xp-btn-action:hover {
+            filter: brightness(1.1);
+        }
+
+        .xp-btn-telegram {
+            background: linear-gradient(to bottom, #2aabee 0%, #229ed9 50%, #197eb0 100%);
+            color: white;
+            border: 1px solid #125c82;
+            font-weight: bold;
+            text-shadow: 1px 1px 1px #000;
+            border-radius: 4px;
+            padding: 6px 16px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .xp-btn-telegram:hover {
+            filter: brightness(1.1);
+        }
+
+        .xp-input {
+            border: 2px inset #7f9db9;
+            padding: 4px 8px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .game-cover-box {
+            background-color: #ffffff;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .box-3d-wrapper {
+            perspective: 1000px;
+        }
+
+        .box-3d {
+            width: 200px;
+            height: 280px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateY(-25deg) rotateX(10deg);
+            transition: transform 0.1s ease-out;
+            margin: auto;
+        }
+
+        .box-3d-face {
+            position: absolute;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .box-front {
+            width: 200px;
+            height: 280px;
+            transform: translateZ(20px);
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: #ece9d8;
+            border-radius: 2px;
+        }
+
+        .box-left {
+            width: 40px;
+            height: 280px;
+            transform: rotateY(-90deg) translateZ(20px);
+            background: #111;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .box-back {
+            width: 200px;
+            height: 280px;
+            transform: rotateY(180deg) translateZ(20px);
+            background: #222;
+        }
+
+        .formatted-text {
+            white-space: pre-wrap;
+            word-break: break-word;
+            user-select: text !important;
+            -webkit-user-select: text !important;
+        }
+        .formatted-text span.selectable-link {
+            color: #0058e6;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .star-rating {
+            display: inline-flex;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .star-rating i {
+            font-size: 18px;
+            color: #cbd5e1;
+        }
+        .star-rating i.hovered, .star-rating i.active {
+            color: #f59e0b;
+        }
+
+        .tab-btn {
+            background: #d8d4c0;
+            border: 1px solid #7f9db9;
+            border-bottom: none;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            padding: 4px 12px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .tab-btn.active {
+            background: #ece9d8;
+            border-bottom: 2px solid #ece9d8;
+            margin-bottom: -1px;
+            z-index: 10;
+        }
+    </style>
 </head>
-<body>
-  <p>Nos mudamos a la nueva web oficial: <a href="https://workers.dev">Haz clic aquí si no te redirige solo</a>.</p>
+<body class="p-2 md:p-4 pb-16" id="main-body">
+
+    <!-- Top XP Taskbar Header -->
+    <header class="xp-window mb-4 sticky top-0 z-40">
+        <div class="xp-titlebar">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-gamepad text-yellow-300"></i>
+                <span class="text-sm tracking-wide">GameOnCanaima XP - Preservación de Software & Juegos Clásicos</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="admin-badge" class="hidden text-[10px] bg-amber-400 text-black font-bold px-2 py-0.5 rounded border border-black">MODO ADMIN</span>
+                <span id="xp-clock" class="text-xs bg-blue-900 px-2 py-0.5 rounded text-white font-mono">12:00 PM</span>
+                <div class="xp-button-close" title="Cerrar">X</div>
+            </div>
+        </div>
+        <div class="bg-[#ece9d8] p-2 flex flex-wrap justify-between items-center border-b border-gray-400 gap-2">
+            <div class="flex gap-2 flex-wrap">
+                <button onclick="showSection('home')" class="xp-btn-std"><i class="fa-solid fa-house text-blue-600"></i> Inicio</button>
+                <button onclick="scrollToCatalogue()" class="xp-btn-std"><i class="fa-solid fa-list text-green-600"></i> Catálogo</button>
+                <button onclick="scrollToVaultSection()" class="xp-btn-std font-bold text-red-700"><i class="fa-solid fa-rocket text-red-600"></i> GameOnVault</button>
+                <button onclick="openDonateModal()" class="xp-btn-std"><i class="fa-solid fa-mug-hot text-amber-600"></i> Apoyar Proyecto</button>
+                <a id="top-youtube-btn" href="https://youtube.com" target="_blank" rel="noopener" class="xp-btn-std text-red-700 font-bold"><i class="fa-brands fa-youtube text-red-600"></i> Canal YouTube</a>
+            </div>
+            <div class="text-xs text-gray-600 flex items-center gap-1">
+                <i class="fa-solid fa-shield-halved text-blue-500"></i> Juegos Clasicos Para PC
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto space-y-6">
+
+        <!-- MAIN HOME SECTION -->
+        <div id="section-home" class="space-y-6">
+            
+            <!-- Hero Window -->
+            <section class="xp-window">
+                <div class="xp-titlebar">
+                    <span><i class="fa-solid fa-desktop mr-1"></i> Bienvenidos a GameOnCanaima</span>
+                    <span class="text-xs">v4.3 MediaFire, Telegram & GameOnVault</span>
+                </div>
+                <div class="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div class="md:col-span-2 space-y-3">
+                        <h1 class="text-2xl md:text-3xl font-extrabold text-blue-900 flex items-center gap-2">
+                            <i class="fa-solid fa-compact-disc text-amber-500 animate-spin"></i>
+                            GameOnCanaima
+                        </h1>
+                        <p class="text-sm font-bold text-gray-700 uppercase tracking-wide">Donde los Juegos Clásicos NO MUEREN</p>
+                        <p class="text-xs md:text-sm text-gray-800 leading-relaxed border-l-4 border-blue-600 pl-3 py-1 bg-blue-50">
+                            Iniciativa comunitaria dedicada a la compilación y empaquetado portable de títulos emblemáticos optimizados para correr con fluidez en computadoras Retro & Pcs de bajos recursos. Descargas directas y seguras sin acortadores molestos.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs bg-green-100 text-green-800 border border-green-400 px-2 py-1 rounded-sm"><i class="fa-solid fa-check"></i> MediaFire & Telegram</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 border border-blue-400 px-2 py-1 rounded-sm"><i class="fa-solid fa-microchip"></i> Bajo Consumo RAM</span>
+                            <button onclick="openVaultIntroModal()" class="text-xs bg-red-100 text-red-900 border border-red-400 px-2 py-1 rounded-sm font-bold hover:bg-red-200 cursor-pointer">
+                                <i class="fa-solid fa-images"></i> Ver Capturas GameOnVault
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-gray-100 p-3 border-2 border-gray-400 rounded text-center">
+                        <img id="mascot-img" src="https://picsum.photos/id/237/300/200" alt="Mascota" class="w-full h-36 object-cover border border-gray-300 rounded mb-2">
+                        <p class="text-xs font-bold text-gray-700">¿Quieres revivir tu vieja pc?</p>
+                        <p class="text-[11px] text-gray-500">Has llegado al lugar correcto :D.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN DEDICADA GAMEONVAULT -->
+            <section id="vault-section" class="xp-window">
+                <div class="xp-titlebar">
+                    <span><i class="fa-solid fa-rocket text-yellow-300 mr-1"></i> GameOnVault - Launcher & Descargador Ligero</span>
+                    <span id="vault-version-badge" class="text-[11px] bg-red-700 px-2 py-0.5 rounded font-mono">v0.2.0</span>
+                </div>
+                <div class="p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center bg-[#ece9d8]">
+                    <div class="lg:col-span-2 space-y-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">LAUNCHER OFICIAL</span>
+                            <span id="vault-weight-badge" class="bg-blue-900 text-white text-[10px] font-bold px-2 py-0.5 rounded">~2 MB Peso / ~2 MB RAM</span>
+                            <span class="bg-green-700 text-white text-[10px] font-bold px-2 py-0.5 rounded">32/64-bit • Hasta XP</span>
+                        </div>
+                        <h2 id="vault-title-display" class="text-xl md:text-2xl font-extrabold text-blue-950">GameOnVault Launcher</h2>
+                        <p id="vault-desc-display" class="text-xs md:text-sm text-gray-800 leading-relaxed formatted-text">
+                            Cliente de escritorio ultra ligero sincronizado con el catálogo web. Permite descargar directo desde MediaFire sin abrir pestañas, saltar a Telegram si no hay enlace directo y administrar tu biblioteca local fácilmente.
+                        </p>
+                        <div class="bg-white border border-gray-400 rounded p-2.5 text-xs space-y-1">
+                            <div class="font-bold text-blue-900"><i class="fa-solid fa-clipboard-list"></i> Notas de la versión:</div>
+                            <p id="vault-notes-display" class="text-gray-700 text-[11px] formatted-text">v0.2.0 en desarrollo activo: scraping en vivo desde la web, gestor de descargas integrado, selector de ejecutable y puente a Telegram.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <a id="vault-download-btn" href="https://t.me/GameOnCanaimaOFICIAL" target="_blank" rel="noopener" class="xp-btn-action text-xs inline-flex items-center gap-2">
+                                <i class="fa-solid fa-download"></i> Descargar GameOnVault
+                            </a>
+                            <button onclick="openVaultIntroModal()" class="xp-btn-std text-xs">
+                                <i class="fa-solid fa-eye text-blue-700"></i> Ver Galería de Capturas
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-gray-900 p-3 border-2 border-gray-600 rounded text-white space-y-2">
+                        <div class="flex items-center justify-between text-[11px] text-gray-300">
+                            <span class="font-bold text-amber-400"><i class="fa-solid fa-photo-film"></i> Vista Previa</span>
+                            <span id="vault-card-counter">1 / 6</span>
+                        </div>
+                        <img id="vault-section-preview" src="https://picsum.photos/id/1060/640/360" alt="Captura GameOnVault" class="w-full h-44 object-cover rounded border border-gray-700">
+                        <div class="flex justify-between gap-2">
+                            <button type="button" onclick="stepVaultPreview(-1)" class="xp-btn-std text-[11px] flex-1 justify-center"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+                            <button type="button" onclick="stepVaultPreview(1)" class="xp-btn-std text-[11px] flex-1 justify-center">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured, Latest & News -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Juego Destacado -->
+                    <section class="xp-window">
+                        <div class="xp-titlebar">
+                            <span><i class="fa-solid fa-star text-yellow-300 mr-1"></i> Juego Destacado de la Semana</span>
+                            <span id="featured-badge-reason" class="text-[11px] bg-blue-900 px-2 py-0.5 rounded">Top Descargas</span>
+                        </div>
+                        <div class="p-4 flex flex-col md:flex-row gap-4 items-center">
+                            <div id="featured-cover-box" class="w-full md:w-48 h-44 rounded border border-gray-500 flex items-center justify-center overflow-hidden game-cover-box">
+                                <img id="featured-img" src="" alt="Destacado" class="max-w-full max-h-full object-contain">
+                            </div>
+                            <div class="space-y-2 flex-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">DESTACADO</span>
+                                    <h3 id="featured-title" class="text-lg font-bold text-blue-900">Cargando...</h3>
+                                </div>
+                                <p id="featured-desc" class="text-xs text-gray-700 leading-normal formatted-text">Cargando...</p>
+                                <div class="grid grid-cols-2 gap-2 text-xs py-1">
+                                    <div><strong>Año:</strong> <span id="featured-year">-</span></div>
+                                    <div><strong>Peso:</strong> <span id="featured-size">-</span></div>
+                                    <div><strong>Categoría:</strong> <span id="featured-cat">-</span></div>
+                                    <div><strong>Descargas:</strong> <span id="featured-downloads" class="text-green-700 font-bold">0</span></div>
+                                </div>
+                                <button id="featured-btn" onclick="" class="xp-btn-action text-xs mt-2">
+                                    <i class="fa-solid fa-circle-play mr-1"></i> Ver Ficha y Descarga
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Últimos juegos publicados -->
+                    <section class="xp-window">
+                        <div class="xp-titlebar">
+                            <span><i class="fa-solid fa-clock-rotate-left text-yellow-300 mr-1"></i> Últimos Juegos Publicados</span>
+                            <span class="text-[11px]">Recientes</span>
+                        </div>
+                        <div id="latest-games-list" class="p-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-[#ece9d8]">
+                            <!-- Dynamic latest games -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Lateral: Noticias + Buzón de Pedidos -->
+                <div class="space-y-6">
+                    <!-- Noticias -->
+                    <section class="xp-window">
+                        <div class="xp-titlebar">
+                            <span><i class="fa-solid fa-newspaper mr-1"></i> Novedades & Avisos</span>
+                        </div>
+                        <div class="p-3 space-y-3 max-h-56 overflow-y-auto formatted-text" id="news-container">
+                            <!-- Dynamic news -->
+                        </div>
+                    </section>
+
+                    <!-- Buzón de Pedidos -->
+                    <section class="xp-window">
+                        <div class="xp-titlebar">
+                            <span><i class="fa-solid fa-inbox text-yellow-300 mr-1"></i> Buzón de Pedidos</span>
+                            <span class="text-[11px]">Pide tu juego</span>
+                        </div>
+                        <form onsubmit="submitGameRequest(event)" class="p-3 space-y-2.5 bg-[#ece9d8] text-xs">
+                            <p class="text-[11px] text-gray-700">¿Buscas algún clásico para PC? Déjalo aquí y te avisamos cuando salga en la web o en Telegram.</p>
+                            <div>
+                                <label class="block font-bold text-gray-800 mb-0.5">Juego pedido:</label>
+                                <input type="text" id="req-game-title" required placeholder="Ej: Age of Empires II (1999)" class="xp-input w-full">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-gray-800 mb-0.5">Tu correo electrónico:</label>
+                                <input type="email" id="req-game-email" required placeholder="tunombre@correo.com" class="xp-input w-full">
+                            </div>
+                            <button type="submit" class="xp-btn-action w-full text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-paper-plane"></i> Enviar Pedido
+                            </button>
+                            <div id="req-status-msg" class="text-[11px] font-bold text-green-800 hidden"></div>
+                        </form>
+                    </section>
+                </div>
+            </div>
+
+            <!-- CATÁLOGO -->
+            <section id="catalogue-section" class="xp-window">
+                <div class="xp-titlebar">
+                    <span><i class="fa-solid fa-magnifying-glass mr-1"></i> Explorador del Catálogo de Juegos</span>
+                </div>
+                <div class="p-4 space-y-4">
+                    <div class="flex flex-col md:flex-row gap-2">
+                        <input type="text" id="search-input" onkeyup="filterGames()" placeholder="Escribe el nombre del juego..." class="xp-input flex-1 py-1.5 text-sm">
+                        <button onclick="resetFilters()" class="xp-btn-std text-xs"><i class="fa-solid fa-rotate-left"></i> Restablecer</button>
+                    </div>
+
+                    <div class="border border-gray-400 p-2 bg-gray-50 rounded">
+                        <div class="text-xs font-bold text-gray-700 mb-2 flex items-center justify-between">
+                            <span><i class="fa-solid fa-filter text-blue-600"></i> Filtrar por Género:</span>
+                            <span id="active-filter-label" class="text-blue-800 italic font-normal">Todos</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1" id="genre-buttons"></div>
+                    </div>
+
+                    <!-- Games Grid -->
+                    <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pt-2"></div>
+
+                    <div id="no-results" class="hidden p-8 text-center bg-yellow-50 border-2 border-dashed border-yellow-400 rounded space-y-3">
+                        <i class="fa-solid fa-ghost text-4xl text-amber-500"></i>
+                        <h3 class="text-base font-bold text-gray-800">No se encontraron juegos</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CRÉDITOS & COLABORACIÓN -->
+            <section class="xp-window">
+                <div class="xp-titlebar">
+                    <span><i class="fa-solid fa-users-gear text-yellow-300 mr-1"></i> Créditos & Desarrollo de GameOnVault</span>
+                    <span class="text-[11px]">Comunidad</span>
+                </div>
+                <div class="p-4 bg-[#ece9d8] text-xs space-y-3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3 border border-gray-400 rounded space-y-1.5">
+                            <div class="font-bold text-blue-900 text-sm"><i class="fa-solid fa-code text-blue-600"></i> Fetch — GameOnCanaima</div>
+                            <p class="text-gray-700">Curación, empaquetado portable para PCs de bajos recursos, mantenimiento de la web y el ecosistema de preservación.</p>
+                        </div>
+                        <div class="bg-white p-3 border border-gray-400 rounded space-y-2">
+                            <div class="font-bold text-blue-900 text-sm"><i class="fa-solid fa-handshake-angle text-amber-600"></i> RG42X — Colaborador del Launcher</div>
+                            <p class="text-gray-700">Apoyo clave en la actualización y lavado de cara de <strong>GameOnVault</strong>. ¡Seguiremos actualizando el launcher con nuevas mejoras!</p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <a href="https://rg42x.com/findme" target="_blank" rel="noopener" class="xp-btn-std text-xs font-bold text-blue-900">
+                                    <i class="fa-solid fa-globe text-blue-600"></i> Web de RG42X
+                                </a>
+                                <a href="https://t.me/GameOnCanaimaOFICIAL" target="_blank" rel="noopener" class="xp-btn-telegram text-xs inline-flex items-center gap-1.5">
+                                    <i class="fa-brands fa-telegram"></i> Canal Telegram
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LIBRO DE VISITAS -->
+            <section class="xp-window">
+                <div class="xp-titlebar">
+                    <span><i class="fa-solid fa-comments mr-1"></i> Libro de Visitas & Comentarios Generales</span>
+                </div>
+                <div class="p-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <form id="guestbook-form" onsubmit="addGuestbookComment(event)" class="space-y-3 bg-gray-100 p-3 border border-gray-400 rounded">
+                        <h4 class="text-xs font-bold text-blue-900 border-b border-gray-300 pb-1">Firmar Libro</h4>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700">Tu Apodo:</label>
+                            <input type="text" id="gb-nick" required class="xp-input w-full">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700">Mensaje (Seleccionable y copiable):</label>
+                            <textarea id="gb-msg" rows="3" required class="xp-input w-full formatted-text"></textarea>
+                        </div>
+                        <button type="submit" class="xp-btn-std w-full justify-center"><i class="fa-solid fa-paper-plane text-blue-600"></i> Enviar</button>
+                    </form>
+
+                    <div class="md:col-span-2 space-y-3 max-h-80 overflow-y-auto p-2 bg-white border border-gray-400 rounded formatted-text" id="guestbook-list"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- GAME DETAIL VIEW -->
+        <div id="section-detail" class="hidden space-y-6">
+            <button onclick="showSection('home')" class="xp-btn-std mb-2"><i class="fa-solid fa-arrow-left"></i> Volver al Catálogo</button>
+
+            <div class="xp-window">
+                <div class="xp-titlebar">
+                    <span id="detail-titlebar">Ficha Técnica</span>
+                    <button onclick="showSection('home')" class="xp-button-close">X</button>
+                </div>
+                <div class="p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- 3D Box -->
+                    <div class="flex flex-col items-center justify-center bg-gradient-to-b from-gray-800 to-gray-900 p-6 rounded border border-gray-600">
+                        <div class="box-3d-wrapper py-4" id="box-container">
+                            <div class="box-3d" id="interactive-box">
+                                <div class="box-3d-face box-front" id="box-front-img"></div>
+                                <div class="box-3d-face box-left" id="box-spine-text">CANAIMA</div>
+                                <div class="box-3d-face box-back"></div>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-gray-300 mt-4 text-center"><i class="fa-solid fa-hand-pointer text-amber-400"></i> Pasa el cursor por la imagen para girar</p>
+                    </div>
+
+                    <!-- Metadata -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="border-b border-gray-300 pb-2 flex flex-col md:flex-row md:items-center justify-between gap-2">
+                            <div>
+                                <h2 id="detail-title" class="text-2xl font-bold text-blue-900"></h2>
+                                <p id="detail-genre" class="text-xs text-gray-600 font-semibold"></p>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 p-2 rounded flex flex-col items-end">
+                                <span class="text-[10px] text-amber-900 font-bold">Califica este juego:</span>
+                                <div class="star-rating" id="user-star-rating">
+                                    <i class="fa-solid fa-star" data-value="1"></i>
+                                    <i class="fa-solid fa-star" data-value="2"></i>
+                                    <i class="fa-solid fa-star" data-value="3"></i>
+                                    <i class="fa-solid fa-star" data-value="4"></i>
+                                    <i class="fa-solid fa-star" data-value="5"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-blue-50 p-3 border border-blue-200 rounded text-xs">
+                            <div><span class="text-gray-500 block">Año:</span> <strong id="detail-year">-</strong></div>
+                            <div><span class="text-gray-500 block">Tamaño:</span> <strong id="detail-size">-</strong></div>
+                            <div><span class="text-gray-500 block">Rating:</span> <strong id="detail-rating" class="text-amber-600">-</strong></div>
+                            <div><span class="text-gray-500 block">Descargas:</span> <strong id="detail-downloads" class="text-green-700">0</strong></div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-800 uppercase border-b border-gray-200 mb-1">Descripción:</h4>
+                            <p id="detail-desc" class="text-xs text-gray-700 leading-relaxed formatted-text"></p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-800 uppercase border-b border-gray-200 mb-1">Requisitos Mínimos:</h4>
+                            <ul class="text-xs text-gray-700 list-disc list-inside space-y-0.5 bg-gray-50 p-2 border border-gray-200 rounded">
+                                <li><strong>Procesador:</strong> <span id="req-cpu">Pentium 4 / Intel Atom</span></li>
+                                <li><strong>Memoria RAM:</strong> <span id="req-ram">512 MB - 1 GB</span></li>
+                                <li><strong>Gráficos:</strong> <span id="req-gpu">Integrados compatibles DX9</span></li>
+                                <li><strong>Sistema Operativo:</strong> <span id="req-os">Windows XP / 7 / Canaima</span></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-800 uppercase border-b border-gray-200 mb-2">Capturas:</h4>
+                            <div id="detail-screenshots" class="grid grid-cols-3 gap-2"></div>
+                        </div>
+
+                        <!-- DESCARGAS DISPONIBLES -->
+                        <div class="pt-2 space-y-2">
+                            <h4 class="text-xs font-bold text-gray-800 uppercase border-b border-gray-200 pb-1">Descargas Disponibles:</h4>
+                            <div class="space-y-2" id="download-buttons-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comentarios del juego -->
+                <div class="border-t border-gray-300 p-4 bg-gray-50">
+                    <h3 class="text-sm font-bold text-gray-800 mb-3"><i class="fa-solid fa-comments text-blue-600"></i> Comentarios / Dudas de este Juego</h3>
+                    <form onsubmit="addGameComment(event)" class="flex flex-col sm:flex-row gap-2 mb-4">
+                        <input type="text" id="game-comment-nick" placeholder="Tu apodo (opcional)" class="xp-input sm:w-40">
+                        <input type="text" id="game-comment-input" required placeholder="Escribe tu reseña o duda..." class="xp-input flex-1">
+                        <button type="submit" class="xp-btn-std text-xs">Comentar</button>
+                    </form>
+                    <div id="game-comments-list" class="space-y-3 max-h-64 overflow-y-auto formatted-text"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FLOATING TELEGRAM -->
+    <a href="https://t.me/GameOnCanaimaOFICIAL" target="_blank" rel="noopener" class="fixed bottom-4 left-4 z-50 bg-[#0088cc] text-white p-3 rounded-full shadow-lg hover:scale-105 transition-transform flex items-center gap-2 border-2 border-white">
+        <i class="fa-brands fa-telegram text-2xl"></i>
+        <span class="text-xs font-bold hidden sm:inline">Telegram</span>
+    </a>
+
+    <!-- POP-UP INTRO SKIPEABLE (5s) DE GAMEONVAULT -->
+    <div id="modal-vault-intro" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-3 md:p-4">
+        <div class="xp-window max-w-2xl w-full">
+            <div class="xp-titlebar">
+                <span><i class="fa-solid fa-rocket text-yellow-300 mr-1"></i> ¡Nuevo Launcher / Descargador: GameOnVault!</span>
+                <button id="vault-close-x" onclick="closeVaultIntroModal()" disabled class="xp-button-close" title="Espera 5 segundos para saltar">X</button>
+            </div>
+            <div class="p-4 space-y-3 bg-[#ece9d8] text-xs">
+                <div class="flex flex-wrap justify-between items-center gap-2 bg-blue-50 border border-blue-300 px-3 py-2 rounded">
+                    <div>
+                        <strong class="text-blue-950 text-sm">GameOnVault v0.2.0</strong>
+                        <span class="ml-2 text-[11px] text-gray-700">Descarga local MediaFire • Puente Telegram • ~2 MB</span>
+                    </div>
+                    <span id="vault-skip-timer" class="bg-amber-200 text-amber-950 font-bold px-2 py-0.5 rounded text-[11px]">
+                        Saltar disponible en 5s...
+                    </span>
+                </div>
+
+                <div class="bg-gray-900 p-2 rounded border border-gray-600 space-y-2">
+                    <img id="vault-modal-img" src="" alt="Captura del launcher GameOnVault" class="w-full max-h-80 object-contain mx-auto rounded bg-black">
+                    <div class="flex items-center justify-between text-white px-1">
+                        <button type="button" onclick="stepVaultModalSlide(-1)" class="xp-btn-std text-[11px]"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+                        <span id="vault-modal-caption" class="text-[11px] text-amber-300 font-bold text-center">Captura 1 de 6</span>
+                        <button type="button" onclick="stepVaultModalSlide(1)" class="xp-btn-std text-[11px]">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-gray-300">
+                    <button type="button" onclick="closeVaultIntroModal(); scrollToVaultSection();" class="xp-btn-action text-xs">
+                        <i class="fa-solid fa-download mr-1"></i> Ir a Descarga del Launcher
+                    </button>
+                    <button id="vault-skip-btn" type="button" onclick="closeVaultIntroModal()" disabled class="xp-btn-std text-xs font-bold">
+                        <i class="fa-solid fa-forward-step"></i> Saltar (5)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- POP-UP EDITABLE DESDE ADMIN AL CARGAR -->
+    <div id="modal-admin-popup" class="fixed inset-0 bg-black/65 z-50 hidden flex items-center justify-center p-4">
+        <div class="xp-window max-w-lg w-full">
+            <div class="xp-titlebar">
+                <span id="admin-popup-title"><i class="fa-solid fa-bullhorn text-yellow-300 mr-1"></i> Aviso</span>
+                <button onclick="closeAdminPopupModal()" class="xp-button-close">X</button>
+            </div>
+            <div class="p-4 space-y-3 bg-[#ece9d8] text-xs">
+                <img id="admin-popup-img" src="" alt="Aviso" class="hidden w-full max-h-56 object-contain rounded border border-gray-400 bg-white">
+                <div id="admin-popup-msg" class="bg-white p-3 border border-gray-400 rounded text-gray-800 formatted-text"></div>
+                <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-gray-300">
+                    <span id="admin-popup-step" class="text-[11px] text-gray-600 font-mono"></span>
+                    <div class="flex gap-2">
+                        <a id="admin-popup-link-btn" href="#" target="_blank" rel="noopener" class="hidden xp-btn-action text-xs">
+                            <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> <span id="admin-popup-link-label">Abrir enlace</span>
+                        </a>
+                        <button type="button" onclick="nextAdminPopupOrClose()" class="xp-btn-std text-xs font-bold">
+                            Siguiente / Cerrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DISCLAIMER MEDIAFIRE + PARTES -->
+    <div id="modal-disclaimer" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="xp-window max-w-lg w-full">
+            <div class="xp-titlebar">
+                <span><i class="fa-solid fa-cloud-arrow-down text-yellow-300 mr-1"></i> Descarga Directa - MediaFire</span>
+                <button onclick="closeModal('modal-disclaimer')" class="xp-button-close">X</button>
+            </div>
+            <div class="p-4 space-y-3 bg-[#ece9d8] text-xs text-gray-800">
+                <div class="flex items-start gap-3 bg-white p-3 border border-gray-400 rounded">
+                    <i class="fa-solid fa-circle-info text-2xl text-blue-600 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <p class="font-bold text-blue-900">Descarga libre de acortadores</p>
+                        <p>Los archivos están alojados en <strong>MediaFire</strong> para máxima velocidad en equipos de bajos recursos. Si te gusta el proyecto, puedes apoyarnos con una donación voluntaria en la pestaña principal.</p>
+                    </div>
+                </div>
+                
+                <div id="modal-parts-tutorial" class="hidden bg-blue-50 border border-blue-400 p-2.5 rounded space-y-1">
+                    <p class="font-bold text-blue-900"><i class="fa-solid fa-puzzle-piece"></i> Tutorial: ¿Cómo descargar e instalar juegos en 2 Partes?</p>
+                    <ol class="list-decimal list-inside space-y-1 text-[11px] text-blue-900">
+                        <li>Descarga la <strong>Parte 1</strong> y la <strong>Parte 2</strong> desde los botones de MediaFire.</li>
+                        <li>Coloca ambos archivos descargados en una misma carpeta en tu PC.</li>
+                        <li>Haz clic derecho sobre la <strong>Parte 1</strong> (.rar o .zip) y selecciona "Extraer aquí" con WinRAR o 7-Zip. El descompresor unirá ambas partes automáticamente.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-yellow-50 border border-yellow-400 p-2 rounded">
+                    <p class="font-bold text-yellow-900">Aviso importante:</p>
+                    <p class="text-[11px] text-yellow-800">Archivos 100% verificados libres de virus y optimizados para Canaima.</p>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2 border-t border-gray-300">
+                    <button onclick="closeModal('modal-disclaimer')" class="xp-btn-std">Cancelar</button>
+                    <button id="modal-proceed-btn" onclick="" class="xp-btn-action text-xs"><i class="fa-solid fa-download mr-1"></i> Ir a MediaFire</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DONATIONS -->
+    <div id="modal-donate" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="xp-window max-w-md w-full">
+            <div class="xp-titlebar">
+                <span><i class="fa-solid fa-heart text-red-400 mr-1"></i> "Epale manin date pal fresco' 🥤"</span>
+                <button onclick="closeModal('modal-donate')" class="xp-button-close">X</button>
+            </div>
+            <div class="p-4 space-y-3 bg-[#ece9d8] text-xs">
+                <p class="text-gray-800">Si te sirven los juegos y deseas aportar al mantenimiento del servidor y la preservación, puedes donar aquí:</p>
+                <div id="donations-list" class="space-y-2 bg-white p-3 border border-gray-400 rounded formatted-text"></div>
+                <div class="text-center pt-2"><button onclick="closeModal('modal-donate')" class="xp-btn-std">Cerrar</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ADMIN AUTH -->
+    <div id="modal-admin-auth" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+        <div class="xp-window max-w-xs w-full">
+            <div class="xp-titlebar">
+                <span><i class="fa-solid fa-lock text-yellow-300 mr-1"></i> Control de Acceso</span>
+                <button onclick="closeModal('modal-admin-auth')" class="xp-button-close">X</button>
+            </div>
+            <form onsubmit="verifyAdminPass(event)" class="p-4 space-y-3 bg-[#ece9d8] text-xs">
+                <label class="block font-bold text-gray-800">Clave Secreta:</label>
+                <input type="password" id="admin-pass-input" required class="xp-input w-full" placeholder="...">
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-admin-auth')" class="xp-btn-std">Cancelar</button>
+                    <button type="submit" class="xp-btn-std font-bold text-blue-900">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ADMIN PANEL -->
+    <div id="modal-admin-panel" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-2 md:p-4">
+        <div class="xp-window max-w-4xl w-full max-h-[90vh] flex flex-col">
+            <div class="xp-titlebar">
+                <span><i class="fa-solid fa-user-gear text-yellow-300 mr-1"></i> Panel de Administración - GameOnCanaima</span>
+                <button onclick="closeModal('modal-admin-panel')" class="xp-button-close">X</button>
+            </div>
+            
+            <div class="flex border-b border-gray-400 bg-gray-200 px-2 pt-2 gap-1 text-xs flex-wrap">
+                <button onclick="switchAdminTab('games')" id="tab-btn-games" class="tab-btn active">Juegos</button>
+                <button onclick="switchAdminTab('vault')" id="tab-btn-vault" class="tab-btn">GameOnVault</button>
+                <button onclick="switchAdminTab('popups')" id="tab-btn-popups" class="tab-btn">Pop-ups</button>
+                <button onclick="switchAdminTab('hero')" id="tab-btn-hero" class="tab-btn">Ajustes & YouTube</button>
+                <button onclick="switchAdminTab('news')" id="tab-btn-news" class="tab-btn">Noticias</button>
+                <button onclick="switchAdminTab('donate')" id="tab-btn-donate" class="tab-btn">Donaciones</button>
+                <button onclick="switchAdminTab('comments')" id="tab-btn-comments" class="tab-btn">Moderación Comentarios</button>
+                <button onclick="switchAdminTab('requests')" id="tab-btn-requests" class="tab-btn">Pedidos</button>
+            </div>
+
+            <div class="p-4 bg-[#ece9d8] overflow-y-auto flex-1 space-y-4">
+                
+                <!-- TAB GAMES -->
+                <div id="admin-tab-games" class="space-y-4">
+                    <form onsubmit="saveGame(event)" class="bg-white p-3 border border-gray-400 rounded grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <input type="hidden" id="admin-game-id">
+                        <div>
+                            <label class="block font-bold">Título del Juego:</label>
+                            <input type="text" id="admin-game-title" required class="xp-input w-full">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-bold mb-1">Categorías / Géneros (Selecciona uno o más):</label>
+                            <div id="admin-game-cats-container" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-gray-50 p-2 border border-gray-300 rounded max-h-32 overflow-y-auto"></div>
+                        </div>
+                        <div>
+                            <label class="block font-bold">Año:</label>
+                            <input type="number" id="admin-game-year" required class="xp-input w-full" value="2005">
+                        </div>
+                        <div>
+                            <label class="block font-bold">Peso del archivo:</label>
+                            <input type="text" id="admin-game-size" required class="xp-input w-full" placeholder="Ej: 600 MB">
+                        </div>
+                        <div>
+                            <label class="block font-bold">URL Portada (Imagen):</label>
+                            <input type="url" id="admin-game-img" required class="xp-input w-full">
+                        </div>
+                        <div>
+                            <label class="block font-bold">URL Descarga MediaFire (Parte 1 - Opcional si solo va por Telegram):</label>
+                            <input type="url" id="admin-game-link" class="xp-input w-full" placeholder="https://www.mediafire.com/...">
+                        </div>
+                        <div>
+                            <label class="block font-bold">URL Descarga Parte 2 (Opcional):</label>
+                            <input type="url" id="admin-game-link2" class="xp-input w-full" placeholder="Dejar vacío si es un solo link">
+                        </div>
+                        <div>
+                            <label class="block font-bold">URL Descarga Telegram (Opcional):</label>
+                            <input type="url" id="admin-game-telegram" class="xp-input w-full" placeholder="https://t.me/... (Dejar vacío si no aplica)">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-bold">URLs Capturas (separadas por coma):</label>
+                            <input type="text" id="admin-game-shots" class="xp-input w-full" placeholder="https://..., https://...">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-bold">Descripción (Acepta saltos de línea):</label>
+                            <textarea id="admin-game-desc" rows="2" class="xp-input w-full formatted-text"></textarea>
+                        </div>
+
+                        <div class="md:col-span-2 bg-blue-50 border border-blue-300 p-2 rounded space-y-2">
+                            <label class="block font-bold text-blue-900">Requisitos Mínimos:</label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                <input type="text" id="admin-game-cpu" class="xp-input w-full" placeholder="Procesador">
+                                <input type="text" id="admin-game-ram" class="xp-input w-full" placeholder="Memoria RAM">
+                                <input type="text" id="admin-game-gpu" class="xp-input w-full" placeholder="Gráficos">
+                                <input type="text" id="admin-game-os" class="xp-input w-full" placeholder="Sistema Operativo">
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-2 flex justify-end gap-2">
+                            <button type="button" onclick="resetGameForm()" class="xp-btn-std">Limpiar</button>
+                            <button type="submit" class="xp-btn-action text-xs"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Guardar Juego</button>
+                        </div>
+                    </form>
+
+                    <div class="bg-white border border-gray-400 rounded overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead class="bg-blue-900 text-white">
+                                <tr>
+                                    <th class="p-2">Portada</th>
+                                    <th class="p-2">Título</th>
+                                    <th class="p-2">Género</th>
+                                    <th class="p-2">Descargas</th>
+                                    <th class="p-2 text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-games-list" class="divide-y divide-gray-200"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB GAMEONVAULT -->
+                <div id="admin-tab-vault" class="hidden space-y-4">
+                    <form onsubmit="saveVaultSettings(event)" class="bg-white p-3 border border-gray-400 rounded space-y-3 text-xs">
+                        <h4 class="font-bold text-blue-900 border-b pb-1"><i class="fa-solid fa-rocket"></i> Área de Descarga GameOnVault (Editable)</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold">Título del Launcher:</label>
+                                <input type="text" id="admin-vault-title" required class="xp-input w-full">
+                            </div>
+                            <div>
+                                <label class="block font-bold">Versión:</label>
+                                <input type="text" id="admin-vault-version" required class="xp-input w-full" placeholder="Ej: v0.2.0">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold">URL de Descarga Directa (MediaFire / GitHub / Telegram):</label>
+                            <input type="url" id="admin-vault-url" required class="xp-input w-full" placeholder="https://...">
+                        </div>
+                        <div>
+                            <label class="block font-bold">Descripción:</label>
+                            <textarea id="admin-vault-desc" rows="2" required class="xp-input w-full formatted-text"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-bold">Notas de la Versión / Changelog:</label>
+                            <textarea id="admin-vault-notes" rows="2" class="xp-input w-full formatted-text"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-bold">URLs de Capturas del Launcher (separadas por coma):</label>
+                            <textarea id="admin-vault-shots" rows="2" class="xp-input w-full" placeholder="https://..., https://..."></textarea>
+                        </div>
+                        <button type="submit" class="xp-btn-action text-xs"><i class="fa-solid fa-floppy-disk mr-1"></i> Guardar Ajustes de GameOnVault</button>
+                    </form>
+                </div>
+
+                <!-- TAB POP-UPS -->
+                <div id="admin-tab-popups" class="hidden space-y-4">
+                    <form onsubmit="addAdminPopup(event)" class="bg-white p-3 border border-gray-400 rounded space-y-2.5 text-xs">
+                        <h4 class="font-bold text-blue-900 border-b pb-1"><i class="fa-solid fa-bullhorn"></i> Nuevo Pop-up al Cargar la Página</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold">Título:</label>
+                                <input type="text" id="admin-popup-input-title" required class="xp-input w-full" placeholder="Ej: ¡Nueva tanda de clásicos!">
+                            </div>
+                            <div>
+                                <label class="block font-bold">URL Imagen (Opcional):</label>
+                                <input type="url" id="admin-popup-input-img" class="xp-input w-full" placeholder="https://...">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold">Mensaje:</label>
+                            <textarea id="admin-popup-input-msg" rows="2" required class="xp-input w-full formatted-text"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold">URL Botón Enlace (Opcional):</label>
+                                <input type="url" id="admin-popup-input-link" class="xp-input w-full" placeholder="https://...">
+                            </div>
+                            <div>
+                                <label class="block font-bold">Texto del Botón (Opcional):</label>
+                                <input type="text" id="admin-popup-input-link-label" class="xp-input w-full" placeholder="Ej: Ver más">
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="admin-popup-input-active" checked>
+                            <span class="font-bold">Activo al cargar la página</span>
+                        </label>
+                        <button type="submit" class="xp-btn-action text-xs"><i class="fa-solid fa-plus mr-1"></i> Crear Pop-up</button>
+                    </form>
+
+                    <div id="admin-popups-list" class="space-y-2"></div>
+                </div>
+
+                <!-- TAB HERO, YOUTUBE & COVER BG -->
+                <div id="admin-tab-hero" class="hidden space-y-4">
+                    <form onsubmit="saveHeroSettings(event)" class="bg-white p-3 border border-gray-400 rounded space-y-3 text-xs">
+                        <h4 class="font-bold text-blue-900 border-b pb-1">Ajustes Visuales, YouTube & Fondo de Fichas</h4>
+                        <div>
+                            <label class="block font-bold">URL Canal de YouTube:</label>
+                            <input type="url" id="admin-hero-youtube" required class="xp-input w-full" placeholder="https://youtube.com/@tu_canal">
+                        </div>
+                        <div>
+                            <label class="block font-bold">URL Mascota "Perringo":</label>
+                            <input type="url" id="admin-hero-mascot" required class="xp-input w-full">
+                        </div>
+                        <div>
+                            <label class="block font-bold">URL Fondo de Pantalla Principal:</label>
+                            <input type="url" id="admin-hero-bg" required class="xp-input w-full">
+                        </div>
+                        <div>
+                            <label class="block font-bold">URL Fondo para Fichas de Juegos (Ej: textura WXP):</label>
+                            <input type="url" id="admin-cover-bg" class="xp-input w-full" placeholder="https://... (Deja vacío para blanco por defecto)">
+                        </div>
+                        <button type="submit" class="xp-btn-action text-xs"><i class="fa-solid fa-floppy-disk mr-1"></i> Guardar Ajustes</button>
+                    </form>
+                </div>
+
+                <!-- TAB NEWS -->
+                <div id="admin-tab-news" class="hidden space-y-4">
+                    <form onsubmit="addNews(event)" class="bg-white p-3 border border-gray-400 rounded space-y-2 text-xs">
+                        <div>
+                            <label class="block font-bold">Título del Aviso:</label>
+                            <input type="text" id="admin-news-title" required class="xp-input w-full">
+                        </div>
+                        <div>
+                            <label class="block font-bold">Contenido (Texto seleccionable y copiable):</label>
+                            <textarea id="admin-news-desc" rows="3" required class="xp-input w-full formatted-text"></textarea>
+                        </div>
+                        <button type="submit" class="xp-btn-action text-xs"><i class="fa-solid fa-plus mr-1"></i> Publicar Aviso</button>
+                    </form>
+                    <div id="admin-news-list" class="space-y-2"></div>
+                </div>
+
+                <!-- TAB DONATE -->
+                <div id="admin-tab-donate" class="hidden space-y-4">
+                    <form onsubmit="addDonateOption(event)" class="bg-white p-3 border border-gray-400 rounded space-y-2 text-xs">
+                        <div>
+                            <label class="block font-bold">Método (Ej: Pago Móvil, Binance):</label>
+                            <input type="text" id="admin-don-method" required class="xp-input w-full">
+                        </div>
+                        <div>
+                            <label class="block font-bold">Datos (Seleccionables y copiables):</label>
+                            <textarea id="admin-don-details" rows="2" required class="xp-input w-full formatted-text"></textarea>
+                        </div>
+                        <button type="submit" class="xp-btn-action text-xs"><i class="fa-solid fa-plus mr-1"></i> Agregar</button>
+                    </form>
+                    <div id="admin-donate-list" class="space-y-2"></div>
+                </div>
+
+                <!-- TAB MODERACIÓN COMENTARIOS -->
+                <div id="admin-tab-comments" class="hidden space-y-4">
+                    <div class="bg-white p-3 border border-gray-400 rounded space-y-3 text-xs">
+                        <h4 class="font-bold text-blue-900 border-b pb-1"><i class="fa-solid fa-shield-cat"></i> Moderación del Libro de Visitas</h4>
+                        <div id="admin-guestbook-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <!-- TAB PEDIDOS -->
+                <div id="admin-tab-requests" class="hidden space-y-4">
+                    <div class="bg-white p-3 border border-gray-400 rounded space-y-3 text-xs">
+                        <h4 class="font-bold text-blue-900 border-b pb-1"><i class="fa-solid fa-inbox"></i> Pedidos de Juegos de Usuarios</h4>
+                        <div id="admin-requests-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE SDK & APP SCRIPT -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, onValue, set, push, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBM6Fv__JX71dEn0BpvrEBH_giCaV1_b8o",
+            authDomain: "gameoncanaima.firebaseapp.com",
+            projectId: "gameoncanaima",
+            storageBucket: "gameoncanaima.firebasestorage.app",
+            messagingSenderId: "338870342605",
+            appId: "1:338870342605:web:ZGQyM2QwZTZmNWFjMjhhNjlmOWM5Y"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        window.GENRES = [
+            "Acción", "Aventura", "Disparos", "Carreras", "Rol (RPG)",
+            "Estrategia", "Simulación", "Deportes", "Puzle", "Plataformas",
+            "Lucha", "MMO", "Indie", "Arcade", "Casual",
+            "Familiar", "Juegos de Mesa", "Educativo", "Cartas",
+            "Survival Horror"
+        ];
+
+        window.games = [];
+        window.news = [];
+        window.donations = [];
+        window.guestbook = [];
+        window.gameRequests = [];
+        window.sitePopups = [];
+        window.isAdmin = false;
+
+        window.heroSettings = {
+            mascotUrl: "https://picsum.photos/id/237/300/200",
+            bgUrl: "https://picsum.photos/id/1064/1920/1080",
+            youtubeUrl: "https://youtube.com",
+            coverBgUrl: ""
+        };
+
+        window.vaultSettings = {
+            title: "GameOnVault Launcher",
+            version: "v0.2.0",
+            downloadUrl: "https://t.me/GameOnCanaimaOFICIAL",
+            desc: "Cliente de escritorio ultra ligero sincronizado con el catálogo web. Permite descargar directo desde MediaFire sin abrir pestañas, saltar a Telegram si no hay enlace directo y administrar tu biblioteca local fácilmente.",
+            notes: "v0.2.0 en desarrollo activo: scraping en vivo desde la web, gestor de descargas integrado, selector de ejecutable y puente a Telegram.",
+            screenshots: [
+                "https://picsum.photos/id/1060/800/450",
+                "https://picsum.photos/id/1061/800/450",
+                "https://picsum.photos/id/1062/800/450"
+            ]
+        };
+
+        window.activeGenreFilter = "TODOS";
+        window.currentGameDetailId = null;
+        window.secretKeyBuffer = "";
+        window.vaultSlideIdx = 0;
+        window.vaultSkipCountdown = 5;
+        window.vaultSkipInterval = null;
+        window.vaultIntroShownOnce = false;
+        window.activePopupQueue = [];
+        window.activePopupIdx = 0;
+        window.adminPopupsLoaded = false;
+
+        window.getGameCategories = function(game) {
+            if (Array.isArray(game.categories) && game.categories.length > 0) {
+                return game.categories;
+            }
+            return game.category ? [game.category] : ["Sin categoría"];
+        };
+
+        window.formatLinksAndNewlines = function(text) {
+            if (!text) return "";
+            let safeText = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            let urlRegex = /(https?:\/\/[^\s]+)/g;
+            return safeText.replace(urlRegex, function(url) {
+                return '<span class="selectable-link select-all">' + url + '</span>';
+            });
+        };
+
+        // POP-UP INTRO SKIPEABLE (5s) DE GAMEONVAULT
+        window.openVaultIntroModal = function() {
+            const shots = (window.vaultSettings.screenshots && window.vaultSettings.screenshots.length > 0)
+                ? window.vaultSettings.screenshots
+                : ["https://picsum.photos/id/1060/800/450"];
+            window.vaultSlideIdx = 0;
+            updateVaultModalSlide(shots);
+
+            const modal = document.getElementById('modal-vault-intro');
+            const skipBtn = document.getElementById('vault-skip-btn');
+            const closeX = document.getElementById('vault-close-x');
+            const timerBadge = document.getElementById('vault-skip-timer');
+
+            clearInterval(window.vaultSkipInterval);
+            window.vaultSkipCountdown = 5;
+            skipBtn.disabled = true;
+            closeX.disabled = true;
+            skipBtn.innerHTML = `<i class="fa-solid fa-forward-step"></i> Saltar (${window.vaultSkipCountdown})`;
+            timerBadge.innerText = `Saltar disponible en ${window.vaultSkipCountdown}s...`;
+
+            modal.classList.remove('hidden');
+
+            window.vaultSkipInterval = setInterval(() => {
+                window.vaultSkipCountdown -= 1;
+                if (window.vaultSkipCountdown > 0) {
+                    skipBtn.innerHTML = `<i class="fa-solid fa-forward-step"></i> Saltar (${window.vaultSkipCountdown})`;
+                    timerBadge.innerText = `Saltar disponible en ${window.vaultSkipCountdown}s...`;
+                } else {
+                    clearInterval(window.vaultSkipInterval);
+                    skipBtn.disabled = false;
+                    closeX.disabled = false;
+                    skipBtn.innerHTML = `<i class="fa-solid fa-forward-step"></i> Saltar ahora`;
+                    timerBadge.innerText = `Ya puedes saltar`;
+                    timerBadge.className = "bg-green-200 text-green-950 font-bold px-2 py-0.5 rounded text-[11px]";
+                }
+            }, 1000);
+        };
+
+        function updateVaultModalSlide(shots) {
+            const imgEl = document.getElementById('vault-modal-img');
+            const capEl = document.getElementById('vault-modal-caption');
+            imgEl.src = shots[window.vaultSlideIdx];
+            capEl.innerText = `Captura ${window.vaultSlideIdx + 1} de ${shots.length}`;
+        }
+
+        window.stepVaultModalSlide = function(delta) {
+            const shots = (window.vaultSettings.screenshots && window.vaultSettings.screenshots.length > 0)
+                ? window.vaultSettings.screenshots
+                : ["https://picsum.photos/id/1060/800/450"];
+            window.vaultSlideIdx = (window.vaultSlideIdx + delta + shots.length) % shots.length;
+            updateVaultModalSlide(shots);
+        };
+
+        window.closeVaultIntroModal = function() {
+            clearInterval(window.vaultSkipInterval);
+            document.getElementById('modal-vault-intro').classList.add('hidden');
+            startAdminPopupQueueIfAny();
+        };
+
+        // POP-UPS EDITABLES DESDE ADMIN
+        function startAdminPopupQueueIfAny() {
+            const vaultModal = document.getElementById('modal-vault-intro');
+            if (vaultModal && !vaultModal.classList.contains('hidden')) return;
+            if (!window.activePopupQueue || window.activePopupQueue.length === 0) return;
+            if (window.activePopupIdx >= window.activePopupQueue.length) return;
+
+            const p = window.activePopupQueue[window.activePopupIdx];
+            document.getElementById('admin-popup-title').innerHTML = `<i class="fa-solid fa-bullhorn text-yellow-300 mr-1"></i> ${p.title || 'Aviso'}`;
+            document.getElementById('admin-popup-msg').innerHTML = formatLinksAndNewlines(p.msg || '');
+            document.getElementById('admin-popup-step').innerText = `Aviso ${window.activePopupIdx + 1} de ${window.activePopupQueue.length}`;
+
+            const imgEl = document.getElementById('admin-popup-img');
+            if (p.img) {
+                imgEl.src = p.img;
+                imgEl.classList.remove('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+            }
+
+            const linkBtn = document.getElementById('admin-popup-link-btn');
+            if (p.link) {
+                linkBtn.href = p.link;
+                document.getElementById('admin-popup-link-label').innerText = p.linkLabel || 'Abrir enlace';
+                linkBtn.classList.remove('hidden');
+            } else {
+                linkBtn.classList.add('hidden');
+            }
+
+            document.getElementById('modal-admin-popup').classList.remove('hidden');
+        }
+
+        window.nextAdminPopupOrClose = function() {
+            window.activePopupIdx += 1;
+            if (window.activePopupIdx < window.activePopupQueue.length) {
+                startAdminPopupQueueIfAny();
+            } else {
+                closeAdminPopupModal();
+            }
+        };
+
+        window.closeAdminPopupModal = function() {
+            document.getElementById('modal-admin-popup').classList.add('hidden');
+        };
+
+        window.addAdminPopup = function(e) {
+            e.preventDefault();
+            const title = document.getElementById('admin-popup-input-title').value.trim();
+            const img = document.getElementById('admin-popup-input-img').value.trim();
+            const msg = document.getElementById('admin-popup-input-msg').value.trim();
+            const link = document.getElementById('admin-popup-input-link').value.trim();
+            const linkLabel = document.getElementById('admin-popup-input-link-label').value.trim();
+            const active = document.getElementById('admin-popup-input-active').checked;
+
+            push(ref(db, 'sitePopups'), { title, img, msg, link, linkLabel, active, createdAt: Date.now() });
+            document.getElementById('admin-popup-input-title').value = "";
+            document.getElementById('admin-popup-input-img').value = "";
+            document.getElementById('admin-popup-input-msg').value = "";
+            document.getElementById('admin-popup-input-link').value = "";
+            document.getElementById('admin-popup-input-link-label').value = "";
+            document.getElementById('admin-popup-input-active').checked = true;
+        };
+
+        window.togglePopupActive = function(id, currentActive) {
+            set(ref(db, `sitePopups/${id}/active`), !currentActive);
+        };
+
+        window.deleteAdminPopup = function(id) {
+            if (confirm("¿Eliminar este pop-up?")) remove(ref(db, `sitePopups/${id}`));
+        };
+
+        window.renderAdminPopupsList = function() {
+            const container = document.getElementById('admin-popups-list');
+            if (!container) return;
+            if (!window.sitePopups || window.sitePopups.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-600 italic">No hay pop-ups configurados.</p>`;
+                return;
+            }
+            container.innerHTML = window.sitePopups.map(p => `
+                <div class="bg-white p-2 border border-gray-300 rounded flex flex-wrap justify-between items-center gap-2 text-xs">
+                    <div>
+                        <strong class="text-blue-900">${p.title}</strong>
+                        <span class="ml-2 text-[10px] px-1.5 py-0.5 rounded font-bold ${p.active ? 'bg-green-200 text-green-900' : 'bg-gray-200 text-gray-700'}">${p.active ? 'ACTIVO' : 'INACTIVO'}</span>
+                        <p class="text-gray-700 text-[11px] formatted-text mt-0.5">${p.msg}</p>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="togglePopupActive('${p.id}', ${!!p.active})" class="xp-btn-std text-[11px]">${p.active ? 'Desactivar' : 'Activar'}</button>
+                        <button onclick="deleteAdminPopup('${p.id}')" class="xp-btn-std text-[11px] text-red-600"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        // SECCIÓN GAMEONVAULT
+        window.applyVaultSettings = function() {
+            const v = window.vaultSettings || {};
+            document.getElementById('vault-title-display').innerText = v.title || "GameOnVault Launcher";
+            document.getElementById('vault-version-badge').innerText = v.version || "v0.2.0";
+            document.getElementById('vault-desc-display').innerHTML = formatLinksAndNewlines(v.desc || "");
+            document.getElementById('vault-notes-display').innerHTML = formatLinksAndNewlines(v.notes || "");
+            document.getElementById('vault-download-btn').href = v.downloadUrl || "https://t.me/GameOnCanaimaOFICIAL";
+
+            const shots = (v.screenshots && v.screenshots.length > 0)
+                ? v.screenshots
+                : ["https://picsum.photos/id/1060/800/450"];
+            window.vaultSlideIdx = window.vaultSlideIdx % shots.length;
+            document.getElementById('vault-section-preview').src = shots[window.vaultSlideIdx];
+            document.getElementById('vault-card-counter').innerText = `${window.vaultSlideIdx + 1} / ${shots.length}`;
+        };
+
+        window.stepVaultPreview = function(delta) {
+            const shots = (window.vaultSettings.screenshots && window.vaultSettings.screenshots.length > 0)
+                ? window.vaultSettings.screenshots
+                : ["https://picsum.photos/id/1060/800/450"];
+            window.vaultSlideIdx = (window.vaultSlideIdx + delta + shots.length) % shots.length;
+            document.getElementById('vault-section-preview').src = shots[window.vaultSlideIdx];
+            document.getElementById('vault-card-counter').innerText = `${window.vaultSlideIdx + 1} / ${shots.length}`;
+        };
+
+        window.scrollToVaultSection = function() {
+            showSection('home');
+            document.getElementById('vault-section').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.saveVaultSettings = function(e) {
+            e.preventDefault();
+            const title = document.getElementById('admin-vault-title').value.trim();
+            const version = document.getElementById('admin-vault-version').value.trim();
+            const downloadUrl = document.getElementById('admin-vault-url').value.trim();
+            const desc = document.getElementById('admin-vault-desc').value.trim();
+            const notes = document.getElementById('admin-vault-notes').value.trim();
+            const shotsRaw = document.getElementById('admin-vault-shots').value.trim();
+            const screenshots = shotsRaw
+                ? shotsRaw.split(',').map(s => s.trim()).filter(Boolean)
+                : (window.vaultSettings.screenshots || []);
+
+            set(ref(db, 'launcherSettings'), { title, version, downloadUrl, desc, notes, screenshots })
+                .then(() => alert("¡Ajustes de GameOnVault guardados!"));
+        };
+
+        // LISTENERS DE FIREBASE
+        onValue(ref(db, 'games'), (snapshot) => {
+            const data = snapshot.val();
+            window.games = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })) : [];
+            renderGames();
+            renderFeatured();
+            renderLatestGames();
+            if (document.getElementById('modal-admin-panel') && !document.getElementById('modal-admin-panel').classList.contains('hidden')) {
+                renderAdminGamesList();
+            }
+        });
+
+        onValue(ref(db, 'news'), (snapshot) => {
+            const data = snapshot.val();
+            window.news = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })) : [];
+            renderNews();
+            renderAdminNewsList();
+        });
+
+        onValue(ref(db, 'donations'), (snapshot) => {
+            const data = snapshot.val();
+            window.donations = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })) : [];
+            renderDonations();
+            renderAdminDonateList();
+        });
+
+        onValue(ref(db, 'guestbook'), (snapshot) => {
+            const data = snapshot.val();
+            window.guestbook = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse() : [];
+            renderGuestbook();
+            renderAdminGuestbookList();
+        });
+
+        onValue(ref(db, 'gameRequests'), (snapshot) => {
+            const data = snapshot.val();
+            window.gameRequests = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse() : [];
+            renderAdminRequestsList();
+        });
+
+        onValue(ref(db, 'heroSettings'), (snapshot) => {
+            const data = snapshot.val();
+            if (data) window.heroSettings = data;
+            applyHeroSettings();
+        });
+
+        onValue(ref(db, 'launcherSettings'), (snapshot) => {
+            const data = snapshot.val();
+            if (data) window.vaultSettings = { ...window.vaultSettings, ...data };
+            applyVaultSettings();
+        });
+
+        onValue(ref(db, 'sitePopups'), (snapshot) => {
+            const data = snapshot.val();
+            window.sitePopups = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })) : [];
+            window.activePopupQueue = window.sitePopups.filter(p => p.active);
+            renderAdminPopupsList();
+            if (!window.adminPopupsLoaded) {
+                window.adminPopupsLoaded = true;
+                startAdminPopupQueueIfAny();
+            }
+        });
+
+        // CRUD & GUARDAR JUEGOS
+        window.saveGame = function(e) {
+            e.preventDefault();
+            const id = document.getElementById('admin-game-id').value;
+            const title = document.getElementById('admin-game-title').value.trim();
+            
+            const selectedCats = Array.from(document.querySelectorAll('input[name="admin-game-cat"]:checked')).map(cb => cb.value);
+            if (selectedCats.length === 0) {
+                alert("Selecciona al menos una categoría / género.");
+                return;
+            }
+            const category = selectedCats[0];
+
+            const year = parseInt(document.getElementById('admin-game-year').value);
+            const size = document.getElementById('admin-game-size').value.trim();
+            const img = document.getElementById('admin-game-img').value.trim();
+            const link = document.getElementById('admin-game-link').value.trim();
+            const link2 = document.getElementById('admin-game-link2').value.trim();
+            const telegramLink = document.getElementById('admin-game-telegram').value.trim();
+
+            if (!link && !telegramLink) {
+                alert("Indica al menos un enlace de descarga (MediaFire Parte 1 o Telegram).");
+                return;
+            }
+
+            const shotsRaw = document.getElementById('admin-game-shots').value.trim();
+            const desc = document.getElementById('admin-game-desc').value.trim();
+
+            const reqCpu = document.getElementById('admin-game-cpu').value.trim();
+            const reqRam = document.getElementById('admin-game-ram').value.trim();
+            const reqGpu = document.getElementById('admin-game-gpu').value.trim();
+            const reqOs = document.getElementById('admin-game-os').value.trim();
+
+            const shots = shotsRaw ? shotsRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+            const gameData = {
+                title, category, categories: selectedCats, year, size, img,
+                link, link2, telegramLink, shots, desc,
+                reqCpu, reqRam, reqGpu, reqOs
+            };
+
+            if (id) {
+                const existing = window.games.find(g => g.id == id) || {};
+                set(ref(db, `games/${id}`), {
+                    ...gameData,
+                    createdAt: existing.createdAt || Date.now(),
+                    rating: existing.rating || 5.0,
+                    ratingsCount: existing.ratingsCount || 1,
+                    downloads: existing.downloads || 0
+                }).then(() => alert("¡Juego actualizado con éxito!"));
+            } else {
+                const newRef = push(ref(db, 'games'));
+                set(newRef, {
+                    ...gameData,
+                    createdAt: Date.now(),
+                    rating: 5.0,
+                    ratingsCount: 1,
+                    downloads: 0
+                }).then(() => alert("¡Juego agregado con éxito!"));
+            }
+            resetGameForm();
+        };
+
+        window.deleteGame = function(id) {
+            if (confirm("¿Eliminar este juego?")) remove(ref(db, `games/${id}`));
+        };
+
+        window.saveHeroSettings = function(e) {
+            e.preventDefault();
+            const mascotUrl = document.getElementById('admin-hero-mascot').value.trim();
+            const bgUrl = document.getElementById('admin-hero-bg').value.trim();
+            const youtubeUrl = document.getElementById('admin-hero-youtube').value.trim();
+            const coverBgUrl = document.getElementById('admin-cover-bg').value.trim();
+            set(ref(db, 'heroSettings'), { mascotUrl, bgUrl, youtubeUrl, coverBgUrl }).then(() => alert("¡Ajustes guardados!"));
+        };
+
+        window.addNews = function(e) {
+            e.preventDefault();
+            const title = document.getElementById('admin-news-title').value.trim();
+            const desc = document.getElementById('admin-news-desc').value.trim();
+            push(ref(db, 'news'), { title, desc });
+            document.getElementById('admin-news-title').value = "";
+            document.getElementById('admin-news-desc').value = "";
+        };
+
+        window.deleteNews = function(id) { remove(ref(db, `news/${id}`)); };
+
+        window.addDonateOption = function(e) {
+            e.preventDefault();
+            const method = document.getElementById('admin-don-method').value.trim();
+            const details = document.getElementById('admin-don-details').value.trim();
+            push(ref(db, 'donations'), { method, details });
+            document.getElementById('admin-don-method').value = "";
+            document.getElementById('admin-don-details').value = "";
+        };
+
+        window.deleteDonate = function(id) { remove(ref(db, `donations/${id}`)); };
+
+        // LIBRO DE VISITAS Y RESPUESTAS
+        window.addGuestbookComment = function(e) {
+            e.preventDefault();
+            const nick = document.getElementById('gb-nick').value.trim();
+            const msg = document.getElementById('gb-msg').value.trim();
+            if (!nick || !msg) return;
+            push(ref(db, 'guestbook'), { nick, msg, date: new Date().toISOString().split('T')[0], replies: {} });
+            document.getElementById('gb-nick').value = "";
+            document.getElementById('gb-msg').value = "";
+        };
+
+        window.toggleReplyBox = function(boxId) {
+            const box = document.getElementById(boxId);
+            if (box) box.classList.toggle('hidden');
+        };
+
+        window.addGuestbookReply = function(e, commentId, inputId) {
+            e.preventDefault();
+            const input = document.getElementById(inputId);
+            const text = input.value.trim();
+            if (!text) return;
+            const nick = window.isAdmin ? "Admin GameOnCanaima" : "Visitante";
+            push(ref(db, `guestbook/${commentId}/replies`), {
+                nick,
+                text,
+                isAdmin: window.isAdmin,
+                date: new Date().toISOString().split('T')[0]
+            });
+            input.value = "";
+        };
+
+        window.deleteGuestbookComment = function(id) {
+            if (confirm("¿Eliminar este comentario?")) remove(ref(db, `guestbook/${id}`));
+        };
+
+        // COMENTARIOS DE JUEGO Y RESPUESTAS
+        window.addGameComment = function(e) {
+            e.preventDefault();
+            const nickInput = document.getElementById('game-comment-nick');
+            const input = document.getElementById('game-comment-input');
+            const txt = input.value.trim();
+            if (!txt || !window.currentGameDetailId) return;
+            const nick = window.isAdmin
+                ? "Admin GameOnCanaima"
+                : (nickInput.value.trim() || "Visitante");
+            push(ref(db, `gameComments/${window.currentGameDetailId}`), {
+                nick,
+                text: txt,
+                isAdmin: window.isAdmin
+            });
+            input.value = "";
+        };
+
+        window.addGameCommentReply = function(e, gameId, commentId, inputId) {
+            e.preventDefault();
+            const input = document.getElementById(inputId);
+            const text = input.value.trim();
+            if (!text) return;
+            const nick = window.isAdmin ? "Admin GameOnCanaima" : "Visitante";
+            push(ref(db, `gameComments/${gameId}/${commentId}/replies`), {
+                nick,
+                text,
+                isAdmin: window.isAdmin
+            });
+            input.value = "";
+        };
+
+        window.deleteGameComment = function(gameId, commentId) {
+            if (confirm("¿Eliminar este comentario de la ficha?")) remove(ref(db, `gameComments/${gameId}/${commentId}`));
+        };
+
+        // BUZÓN DE PEDIDOS
+        window.submitGameRequest = function(e) {
+            e.preventDefault();
+            const title = document.getElementById('req-game-title').value.trim();
+            const email = document.getElementById('req-game-email').value.trim();
+            if (!title || !email) return;
+
+            const destinoAdmin = "elvisleonve@gmail.com";
+            const st = document.getElementById('req-status-msg');
+
+            push(ref(db, 'gameRequests'), {
+                title,
+                email,
+                notifyTo: destinoAdmin,
+                status: "Pendiente",
+                date: new Date().toISOString().split('T')[0]
+            });
+
+            fetch(`https://formsubmit.co/ajax/${destinoAdmin}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify({
+                    _subject: `Nuevo pedido GameOnCanaima: ${title}`,
+                    juego_pedido: title,
+                    correo_usuario: email,
+                    aviso_para: destinoAdmin
+                })
+            })
+            .then(res => res.json())
+            .then(() => {
+                document.getElementById('req-game-title').value = "";
+                document.getElementById('req-game-email').value = "";
+                st.innerText = "¡Pedido enviado! Llegará aviso y quedará registrado.";
+                st.classList.remove('hidden');
+                setTimeout(() => st.classList.add('hidden'), 5000);
+            })
+            .catch(() => {
+                document.getElementById('req-game-title').value = "";
+                document.getElementById('req-game-email').value = "";
+                st.innerText = "¡Pedido guardado en el panel! (Activa FormSubmit en tu correo la 1.ª vez).";
+                st.classList.remove('hidden');
+                setTimeout(() => st.classList.add('hidden'), 6000);
+            });
+        };
+
+        window.toggleRequestStatus = function(id, currentStatus) {
+            const nextStatus = currentStatus === "Publicado" ? "Pendiente" : "Publicado";
+            set(ref(db, `gameRequests/${id}/status`), nextStatus);
+        };
+
+        window.deleteGameRequest = function(id) {
+            if (confirm("¿Eliminar este pedido?")) remove(ref(db, `gameRequests/${id}`));
+        };
+
+        // RATING Y DESCARGAS
+        window.rateCurrentGame = function(userScore) {
+            if (!window.currentGameDetailId) return;
+            const game = window.games.find(g => g.id === window.currentGameDetailId);
+            if (!game) return;
+            let currentRating = parseFloat(game.rating) || 5.0;
+            let count = parseInt(game.ratingsCount) || 1;
+            let newRating = Math.round((((currentRating * count) + userScore) / (count + 1)) * 10) / 10;
+            set(ref(db, `games/${game.id}/rating`), newRating);
+            set(ref(db, `games/${game.id}/ratingsCount`), count + 1);
+            document.getElementById('detail-rating').innerText = `★ ${newRating}`;
+            highlightStars(userScore);
+            alert(`¡Calificado con ${userScore} estrella(s)!`);
+        };
+
+        window.openDownloadModal = function(urlTarget) {
+            const game = window.games.find(g => g.id === window.currentGameDetailId);
+            const tutorialDiv = document.getElementById('modal-parts-tutorial');
+            
+            if (game && game.link2) {
+                tutorialDiv.classList.remove('hidden');
+            } else {
+                tutorialDiv.classList.add('hidden');
+            }
+
+            document.getElementById('modal-proceed-btn').onclick = function() {
+                if (game) {
+                    set(ref(db, `games/${game.id}/downloads`), (game.downloads || 0) + 1);
+                    document.getElementById('detail-downloads').innerText = (game.downloads || 0) + 1;
+                }
+                window.open(urlTarget, '_blank');
+                closeModal('modal-disclaimer');
+            };
+            document.getElementById('modal-disclaimer').classList.remove('hidden');
+        };
+
+        window.openTelegramDownload = function(urlTarget) {
+            const game = window.games.find(g => g.id === window.currentGameDetailId);
+            if (game) {
+                set(ref(db, `games/${game.id}/downloads`), (game.downloads || 0) + 1);
+                document.getElementById('detail-downloads').innerText = (game.downloads || 0) + 1;
+            }
+            window.open(urlTarget, '_blank');
+        };
+
+        // RENDERIZADORES UI
+        window.applyHeroSettings = function() {
+            document.getElementById('mascot-img').src = window.heroSettings.mascotUrl;
+            document.getElementById('main-body').style.backgroundImage = `url('${window.heroSettings.bgUrl}')`;
+            if (window.heroSettings.youtubeUrl) {
+                document.getElementById('top-youtube-btn').href = window.heroSettings.youtubeUrl;
+            }
+            const coverBg = window.heroSettings.coverBgUrl ? `url('${window.heroSettings.coverBgUrl}')` : '#ffffff';
+            document.querySelectorAll('.game-cover-box').forEach(el => {
+                el.style.backgroundImage = coverBg;
+            });
+        };
+
+        window.renderGenreButtons = function() {
+            const container = document.getElementById('genre-buttons');
+            let html = `<button onclick="setGenreFilter('TODOS')" class="xp-btn-std text-[11px] ${window.activeGenreFilter === 'TODOS' ? 'font-bold border-blue-600 bg-blue-100' : ''}">Todos</button>`;
+            window.GENRES.forEach(g => {
+                html += `<button onclick="setGenreFilter('${g}')" class="xp-btn-std text-[11px] ${window.activeGenreFilter === g ? 'font-bold border-blue-600 bg-blue-100' : ''}">${g}</button>`;
+            });
+            container.innerHTML = html;
+        };
+
+        window.populateCategoryCheckboxes = function() {
+            const container = document.getElementById('admin-game-cats-container');
+            if (!container) return;
+            container.innerHTML = window.GENRES.map((g, idx) => `
+                <label class="flex items-center gap-1.5 cursor-pointer hover:bg-blue-50 px-1 py-0.5 rounded select-none">
+                    <input type="checkbox" name="admin-game-cat" value="${g}" ${idx === 0 ? 'checked' : ''}>
+                    <span class="truncate">${g}</span>
+                </label>
+            `).join('');
+        };
+
+        window.setGenreFilter = function(genre) {
+            window.activeGenreFilter = genre;
+            document.getElementById('active-filter-label').innerText = genre === 'TODOS' ? 'Todos' : genre;
+            renderGenreButtons();
+            filterGames();
+        };
+
+        window.resetFilters = function() {
+            document.getElementById('search-input').value = "";
+            setGenreFilter('TODOS');
+        };
+
+        window.renderGames = function(list = window.games) {
+            const grid = document.getElementById('games-grid');
+            const noRes = document.getElementById('no-results');
+            if (!list || list.length === 0) {
+                grid.innerHTML = "";
+                noRes.classList.remove('hidden');
+                return;
+            }
+            noRes.classList.add('hidden');
+            const coverStyle = window.heroSettings.coverBgUrl ? `background-image: url('${window.heroSettings.coverBgUrl}');` : 'background-color: #ffffff;';
+            grid.innerHTML = list.map(game => {
+                const cats = getGameCategories(game);
+                const badgesHtml = cats.map(c => `<span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded">${c}</span>`).join(' ');
+                return `
+                <div class="xp-window flex flex-col hover:border-amber-500 transition-colors">
+                    <div class="xp-titlebar text-xs py-1">
+                        <span class="truncate">${game.title}</span>
+                        <span>${game.year}</span>
+                    </div>
+                    <div class="p-2 flex-1 flex flex-col space-y-2 bg-white">
+                        <div class="h-40 w-full overflow-hidden rounded border border-gray-300 relative cursor-pointer flex items-center justify-center game-cover-box" style="${coverStyle}" onclick="openGameDetail('${game.id}')">
+                            <img src="${game.img}" alt="${game.title}" class="max-w-full max-h-full object-contain hover:scale-105 transition-transform duration-300" onerror="this.src='https://picsum.photos/id/1060/400/500'">
+                            <span class="absolute bottom-1 right-1 bg-black/75 text-white text-[10px] px-1.5 py-0.5 rounded">${game.size}</span>
+                        </div>
+                        <div class="flex justify-between items-start gap-1 text-[11px] text-gray-600">
+                            <div class="flex flex-wrap gap-1">${badgesHtml}</div>
+                            <span class="whitespace-nowrap"><i class="fa-solid fa-star text-amber-500"></i> ${game.rating || 5.0}</span>
+                        </div>
+                        <button onclick="openGameDetail('${game.id}')" class="xp-btn-std text-xs w-full justify-center mt-auto">
+                            <i class="fa-solid fa-folder-open text-amber-600"></i> Ver Ficha y Descarga
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        };
+
+        window.filterGames = function() {
+            const q = document.getElementById('search-input').value.toLowerCase().trim();
+            const filtered = window.games.filter(g => {
+                const cats = getGameCategories(g);
+                const matchesGenre = window.activeGenreFilter === 'TODOS' || cats.includes(window.activeGenreFilter);
+                const matchesQuery = g.title.toLowerCase().includes(q) || cats.some(c => c.toLowerCase().includes(q));
+                return matchesGenre && matchesQuery;
+            });
+            renderGames(filtered);
+        };
+
+        window.renderFeatured = function() {
+            if (!window.games || window.games.length === 0) return;
+            const sortedByDownloads = [...window.games].sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+            const topGame = sortedByDownloads[0];
+            const fg = (topGame && (topGame.downloads || 0) >= 30) ? topGame : window.games[0];
+
+            const cats = getGameCategories(fg);
+            document.getElementById('featured-badge-reason').innerText =
+                (fg.downloads || 0) >= 30 ? `Top (${fg.downloads} descargas)` : "Selección";
+            document.getElementById('featured-title').innerText = fg.title;
+            document.getElementById('featured-desc').innerHTML = formatLinksAndNewlines(fg.desc);
+            document.getElementById('featured-year').innerText = fg.year;
+            document.getElementById('featured-size').innerText = fg.size;
+            document.getElementById('featured-cat').innerText = cats.join(', ');
+            document.getElementById('featured-downloads').innerText = fg.downloads || 0;
+            document.getElementById('featured-img').src = fg.img;
+            document.getElementById('featured-btn').onclick = () => openGameDetail(fg.id);
+            
+            const coverBg = window.heroSettings.coverBgUrl ? `url('${window.heroSettings.coverBgUrl}')` : '#ffffff';
+            document.getElementById('featured-cover-box').style.backgroundImage = coverBg;
+        };
+
+        window.renderLatestGames = function() {
+            const container = document.getElementById('latest-games-list');
+            if (!container) return;
+            if (!window.games || window.games.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-600 col-span-4">Aún no hay juegos publicados.</p>`;
+                return;
+            }
+            const latest = [...window.games]
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+                .slice(0, 4);
+
+            container.innerHTML = latest.map(g => `
+                <div onclick="openGameDetail('${g.id}')" class="bg-white border border-gray-400 rounded p-2 cursor-pointer hover:border-blue-600 flex flex-col justify-between">
+                    <div class="h-24 w-full flex items-center justify-center bg-gray-100 rounded mb-1.5 overflow-hidden">
+                        <img src="${g.img}" alt="${g.title}" class="max-h-full max-w-full object-contain" onerror="this.src='https://picsum.photos/id/1060/200/200'">
+                    </div>
+                    <div class="text-[11px] font-bold text-blue-900 truncate">${g.title}</div>
+                    <div class="text-[10px] text-gray-500 flex justify-between mt-0.5">
+                        <span>${g.year || '-'}</span>
+                        <span>${g.size || ''}</span>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        window.openGameDetail = function(id) {
+            const game = window.games.find(g => g.id === id);
+            if (!game) return;
+            window.currentGameDetailId = id;
+            const cats = getGameCategories(game);
+            document.getElementById('detail-titlebar').innerText = `Ficha Técnica - ${game.title}`;
+            document.getElementById('detail-title').innerText = game.title;
+            document.getElementById('detail-genre').innerText = `Categorías: ${cats.join(', ')}`;
+            document.getElementById('detail-year').innerText = game.year;
+            document.getElementById('detail-size').innerText = game.size;
+            document.getElementById('detail-rating').innerText = `★ ${game.rating || 5.0}`;
+            document.getElementById('detail-downloads').innerText = game.downloads || 0;
+            document.getElementById('detail-desc').innerHTML = formatLinksAndNewlines(game.desc);
+
+            document.getElementById('req-cpu').innerText = game.reqCpu || "Pentium 4 / Intel Atom";
+            document.getElementById('req-ram').innerText = game.reqRam || "512 MB - 1 GB";
+            document.getElementById('req-gpu').innerText = game.reqGpu || "Integrados compatibles DX9";
+            document.getElementById('req-os').innerText = game.reqOs || "Windows XP / 7 / Canaima";
+
+            document.getElementById('box-front-img').style.backgroundImage = `url('${game.img}')`;
+            document.getElementById('box-spine-text').innerText = game.title.substring(0, 15).toUpperCase();
+
+            const downloadContainer = document.getElementById('download-buttons-container');
+            let mediafireHtml = '';
+            if (game.link && game.link2) {
+                mediafireHtml = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button onclick="openDownloadModal('${game.link}')" class="xp-btn-action text-xs py-3 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-download"></i> Descargar Parte 1 (MediaFire)
+                        </button>
+                        <button onclick="openDownloadModal('${game.link2}')" class="xp-btn-action text-xs py-3 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-download"></i> Descargar Parte 2 (MediaFire)
+                        </button>
+                    </div>
+                `;
+            } else if (game.link) {
+                mediafireHtml = `
+                    <button onclick="openDownloadModal('${game.link}')" class="xp-btn-action text-sm w-full py-3 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download text-lg"></i> Descargar Portable Directo (MediaFire)
+                    </button>
+                `;
+            }
+
+            let telegramHtml = '';
+            if (game.telegramLink) {
+                telegramHtml = `
+                    <button onclick="openTelegramDownload('${game.telegramLink}')" class="xp-btn-telegram text-sm w-full py-2.5 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-telegram text-lg"></i> Descargar por Telegram
+                    </button>
+                `;
+            }
+
+            downloadContainer.innerHTML = (mediafireHtml + telegramHtml) || `<p class="text-xs text-gray-500 italic">Enlaces de descarga próximamente.</p>`;
+
+            const shotsContainer = document.getElementById('detail-screenshots');
+            if (game.shots && game.shots.length > 0) {
+                shotsContainer.innerHTML = game.shots.map(url => `<img src="${url}" class="h-20 w-full object-cover rounded border border-gray-400" onerror="this.src='https://picsum.photos/id/1060/300/200'">`).join('');
+            } else {
+                shotsContainer.innerHTML = `<p class="text-xs text-gray-500 col-span-3">Sin capturas.</p>`;
+            }
+
+            onValue(ref(db, `gameComments/${id}`), (snapshot) => {
+                const data = snapshot.val();
+                const container = document.getElementById('game-comments-list');
+                if (!data) {
+                    container.innerHTML = `<p class="text-xs text-gray-500 italic">Sé el primero en comentar.</p>`;
+                    return;
+                }
+                container.innerHTML = Object.keys(data).map(cId => {
+                    const c = data[cId];
+                    const repliesObj = c.replies || {};
+                    const repliesHtml = Object.keys(repliesObj).map(rId => {
+                        const r = repliesObj[rId];
+                        return `
+                            <div class="ml-4 mt-1.5 p-2 rounded border ${r.isAdmin ? 'bg-amber-50 border-amber-400' : 'bg-gray-100 border-gray-300'} text-[11px]">
+                                <strong class="${r.isAdmin ? 'text-amber-800' : 'text-blue-900'}">${r.nick}${r.isAdmin ? ' [ADMIN]' : ''}:</strong>
+                                <span class="formatted-text">${r.text}</span>
+                            </div>
+                        `;
+                    }).join('');
+
+                    const replyInputId = `g-reply-input-${cId}`;
+                    const replyBoxId = `g-reply-box-${cId}`;
+                    const adminReplyBtn = window.isAdmin
+                        ? `<button type="button" onclick="toggleReplyBox('${replyBoxId}')" class="text-[10px] font-bold text-amber-800 bg-amber-100 border border-amber-400 px-1.5 py-0.5 rounded mr-1">Responder como Admin</button>`
+                        : `<button type="button" onclick="toggleReplyBox('${replyBoxId}')" class="text-[10px] text-blue-700 underline mr-1">Responder</button>`;
+
+                    return `
+                        <div class="bg-white p-2 border border-gray-300 rounded text-xs">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <strong class="${c.isAdmin ? 'text-amber-800' : 'text-blue-900'}">${c.nick || 'Visitante'}${c.isAdmin ? ' [ADMIN]' : ''}:</strong>
+                                    <span class="formatted-text">${c.text}</span>
+                                </div>
+                                <div class="flex items-center shrink-0">
+                                    ${adminReplyBtn}
+                                    <button type="button" onclick="deleteGameComment('${id}', '${cId}')" class="text-red-600 text-[10px]"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                            ${repliesHtml}
+                            <form id="${replyBoxId}" onsubmit="addGameCommentReply(event, '${id}', '${cId}', '${replyInputId}')" class="hidden mt-2 ml-4 flex gap-1.5">
+                                <input type="text" id="${replyInputId}" required placeholder="${window.isAdmin ? 'Escribe respuesta oficial...' : 'Escribe tu respuesta...'}" class="xp-input flex-1 text-[11px]">
+                                <button type="submit" class="xp-btn-std text-[11px]">Enviar</button>
+                            </form>
+                        </div>
+                    `;
+                }).join('');
+            });
+
+            highlightStars(Math.round(game.rating || 5));
+            showSection('detail');
+        };
+
+        window.showSection = function(name) {
+            if (name === 'home') {
+                document.getElementById('section-home').classList.remove('hidden');
+                document.getElementById('section-detail').classList.add('hidden');
+            } else if (name === 'detail') {
+                document.getElementById('section-home').classList.add('hidden');
+                document.getElementById('section-detail').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        window.scrollToCatalogue = function() {
+            showSection('home');
+            document.getElementById('catalogue-section').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.setupStarRatingEvents = function() {
+            const stars = document.querySelectorAll('#user-star-rating i');
+            stars.forEach(star => {
+                star.addEventListener('mouseover', function() {
+                    const val = parseInt(this.getAttribute('data-value'));
+                    stars.forEach((s, idx) => s.classList.toggle('hovered', idx < val));
+                });
+                star.addEventListener('mouseout', () => stars.forEach(s => s.classList.remove('hovered')));
+                star.addEventListener('click', function() { rateCurrentGame(parseInt(this.getAttribute('data-value'))); });
+            });
+        };
+
+        window.highlightStars = function(val) {
+            document.querySelectorAll('#user-star-rating i').forEach((s, idx) => s.classList.toggle('active', idx < val));
+        };
+
+        window.setup3DBoxEffect = function() {
+            const container = document.getElementById('box-container');
+            const box = document.getElementById('interactive-box');
+            container.addEventListener('mousemove', (e) => {
+                const rect = container.getBoundingClientRect();
+                const x = e.clientX - rect.left - (rect.width / 2);
+                const y = e.clientY - rect.top - (rect.height / 2);
+                box.style.transform = `rotateX(${-y / 5}deg) rotateY(${x / 5}deg)`;
+            });
+            container.addEventListener('mouseleave', () => { box.style.transform = `rotateY(-25deg) rotateX(10deg)`; });
+        };
+
+        window.closeModal = function(id) { document.getElementById(id).classList.add('hidden'); };
+
+        window.renderGuestbook = function() {
+            document.getElementById('guestbook-list').innerHTML = window.guestbook.map(g => {
+                const repliesObj = g.replies || {};
+                const repliesHtml = Object.keys(repliesObj).map(rId => {
+                    const r = repliesObj[rId];
+                    return `
+                        <div class="ml-3 mt-1.5 p-1.5 rounded border ${r.isAdmin ? 'bg-amber-50 border-amber-400' : 'bg-gray-100 border-gray-300'} text-[11px]">
+                            <strong class="${r.isAdmin ? 'text-amber-800' : 'text-blue-900'}">${r.nick}${r.isAdmin ? ' [ADMIN]' : ''}:</strong>
+                            <span class="formatted-text">${r.text}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                const replyInputId = `gb-reply-input-${g.id}`;
+                const replyBoxId = `gb-reply-box-${g.id}`;
+                const replyBtn = window.isAdmin
+                    ? `<button type="button" onclick="toggleReplyBox('${replyBoxId}')" class="text-[10px] font-bold text-amber-800 bg-amber-100 border border-amber-400 px-1.5 py-0.5 rounded">Responder como Admin</button>`
+                    : `<button type="button" onclick="toggleReplyBox('${replyBoxId}')" class="text-[10px] text-blue-700 underline">Responder</button>`;
+
+                return `
+                <div class="bg-gray-50 p-2 border border-gray-300 rounded">
+                    <div class="flex justify-between items-center text-[10px] text-gray-500">
+                        <strong class="text-blue-900">${g.nick}</strong>
+                        <div class="flex items-center gap-2">
+                            <span>${g.date}</span>
+                            ${replyBtn}
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-800 mt-1 formatted-text">${g.msg}</p>
+                    ${repliesHtml}
+                    <form id="${replyBoxId}" onsubmit="addGuestbookReply(event, '${g.id}', '${replyInputId}')" class="hidden mt-2 ml-3 flex gap-1.5">
+                        <input type="text" id="${replyInputId}" required placeholder="${window.isAdmin ? 'Responder como Admin...' : 'Escribe una respuesta...'}" class="xp-input flex-1 text-[11px]">
+                        <button type="submit" class="xp-btn-std text-[11px]">Enviar</button>
+                    </form>
+                </div>
+                `;
+            }).join('');
+        };
+
+        window.renderAdminGuestbookList = function() {
+            const container = document.getElementById('admin-guestbook-list');
+            if (!container) return;
+            container.innerHTML = window.guestbook.map(g => `
+                <div class="bg-gray-50 p-2 border border-gray-300 rounded flex justify-between items-center">
+                    <div>
+                        <strong>${g.nick} (${g.date}):</strong>
+                        <p class="text-gray-700 formatted-text">${g.msg}</p>
+                    </div>
+                    <button onclick="deleteGuestbookComment('${g.id}')" class="xp-btn-std text-red-600 text-xs"><i class="fa-solid fa-trash"></i> Eliminar</button>
+                </div>
+            `).join('');
+        };
+
+        window.renderAdminRequestsList = function() {
+            const container = document.getElementById('admin-requests-list');
+            if (!container) return;
+            if (!window.gameRequests || window.gameRequests.length === 0) {
+                container.innerHTML = `<p class="text-gray-500 italic">No hay pedidos registrados.</p>`;
+                return;
+            }
+            container.innerHTML = window.gameRequests.map(req => `
+                <div class="bg-gray-50 p-2 border border-gray-300 rounded flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <strong class="text-blue-900">${req.title}</strong>
+                        <span class="ml-2 text-[10px] px-1.5 py-0.5 rounded font-bold ${req.status === 'Publicado' ? 'bg-green-200 text-green-900' : 'bg-yellow-200 text-yellow-900'}">${req.status || 'Pendiente'}</span>
+                        <div class="text-[11px] text-gray-700">Correo: <span class="selectable-link select-all">${req.email}</span> (${req.date || ''})</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="toggleRequestStatus('${req.id}', '${req.status || 'Pendiente'}')" class="xp-btn-std text-[11px]">
+                            ${req.status === 'Publicado' ? 'Marcar Pendiente' : 'Marcar Publicado'}
+                        </button>
+                        <button onclick="deleteGameRequest('${req.id}')" class="xp-btn-std text-red-600 text-[11px]"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        window.renderNews = function() {
+            document.getElementById('news-container').innerHTML = window.news.map(n => `
+                <div class="bg-white p-2 border border-gray-300 rounded text-xs space-y-1">
+                    <h5 class="font-bold text-blue-900">${n.title}</h5>
+                    <p class="text-gray-700 text-[11px] formatted-text">${n.desc}</p>
+                </div>
+            `).join('');
+        };
+
+        window.openDonateModal = function() { document.getElementById('modal-donate').classList.remove('hidden'); };
+        window.renderDonations = function() {
+            document.getElementById('donations-list').innerHTML = window.donations.map(d => `
+                <div class="bg-gray-50 p-2 border border-gray-300 rounded">
+                    <strong class="text-blue-900 block">${d.method}</strong>
+                    <div class="text-[11px] text-gray-800 formatted-text">${d.details}</div>
+                </div>
+            `).join('');
+        };
+
+        window.setupSecretListener = function() {
+            document.addEventListener('keydown', (e) => {
+                if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+                window.secretKeyBuffer += e.key.toLowerCase();
+                if (window.secretKeyBuffer.length > 20) window.secretKeyBuffer = window.secretKeyBuffer.slice(-20);
+                if (window.secretKeyBuffer.includes("gameoncanaima")) {
+                    window.secretKeyBuffer = "";
+                    document.getElementById('modal-admin-auth').classList.remove('hidden');
+                }
+            });
+        };
+
+        window.verifyAdminPass = function(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-pass-input').value.trim().toLowerCase();
+            if (["exitoso", "exito", "admin", "canaima"].includes(pass)) {
+                window.isAdmin = true;
+                document.getElementById('admin-badge').classList.remove('hidden');
+                closeModal('modal-admin-auth');
+                document.getElementById('admin-pass-input').value = "";
+                renderGuestbook();
+                if (window.currentGameDetailId) openGameDetail(window.currentGameDetailId);
+                openAdminPanel();
+            } else { alert("Acceso denegado."); }
+        };
+
+        window.openAdminPanel = function() {
+            renderAdminGamesList();
+            renderAdminPopupsList();
+            renderAdminNewsList();
+            renderAdminDonateList();
+            renderAdminGuestbookList();
+            renderAdminRequestsList();
+            document.getElementById('admin-hero-mascot').value = window.heroSettings.mascotUrl;
+            document.getElementById('admin-hero-bg').value = window.heroSettings.bgUrl;
+            document.getElementById('admin-hero-youtube').value = window.heroSettings.youtubeUrl || '';
+            document.getElementById('admin-cover-bg').value = window.heroSettings.coverBgUrl || '';
+
+            document.getElementById('admin-vault-title').value = window.vaultSettings.title || '';
+            document.getElementById('admin-vault-version').value = window.vaultSettings.version || '';
+            document.getElementById('admin-vault-url').value = window.vaultSettings.downloadUrl || '';
+            document.getElementById('admin-vault-desc').value = window.vaultSettings.desc || '';
+            document.getElementById('admin-vault-notes').value = window.vaultSettings.notes || '';
+            document.getElementById('admin-vault-shots').value = (window.vaultSettings.screenshots || []).join(', ');
+
+            document.getElementById('modal-admin-panel').classList.remove('hidden');
+        };
+
+        window.switchAdminTab = function(tab) {
+            ['games', 'vault', 'popups', 'hero', 'news', 'donate', 'comments', 'requests'].forEach(t => {
+                document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+                document.getElementById(`tab-btn-${t}`).classList.remove('active');
+            });
+            document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tab}`).classList.add('active');
+        };
+
+        window.renderAdminGamesList = function() {
+            document.getElementById('admin-games-list').innerHTML = window.games.map(g => {
+                const cats = getGameCategories(g);
+                const disp = [g.link ? (g.link2 ? 'MF 2 Partes' : 'MF') : '', g.telegramLink ? 'TG' : ''].filter(Boolean).join(' + ') || 'Sin enlace';
+                return `
+                <tr>
+                    <td class="p-2"><img src="${g.img}" class="w-8 h-10 object-contain bg-black rounded"></td>
+                    <td class="p-2 font-bold">${g.title}</td>
+                    <td class="p-2">${cats.join(', ')}</td>
+                    <td class="p-2">${disp}</td>
+                    <td class="p-2 text-center">
+                        <button onclick="editGame('${g.id}')" class="xp-btn-std text-[10px]"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteGame('${g.id}')" class="xp-btn-std text-[10px] text-red-600"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        };
+
+        window.editGame = function(id) {
+            const g = window.games.find(item => item.id === id);
+            if (!g) return;
+            document.getElementById('admin-game-id').value = g.id;
+            document.getElementById('admin-game-title').value = g.title;
+
+            const cats = getGameCategories(g);
+            document.querySelectorAll('input[name="admin-game-cat"]').forEach(cb => {
+                cb.checked = cats.includes(cb.value);
+            });
+
+            document.getElementById('admin-game-year').value = g.year;
+            document.getElementById('admin-game-size').value = g.size;
+            document.getElementById('admin-game-img').value = g.img;
+            document.getElementById('admin-game-link').value = g.link || '';
+            document.getElementById('admin-game-link2').value = g.link2 || '';
+            document.getElementById('admin-game-telegram').value = g.telegramLink || '';
+            document.getElementById('admin-game-shots').value = g.shots ? g.shots.join(', ') : '';
+            document.getElementById('admin-game-desc').value = g.desc;
+            document.getElementById('admin-game-cpu').value = g.reqCpu || '';
+            document.getElementById('admin-game-ram').value = g.reqRam || '';
+            document.getElementById('admin-game-gpu').value = g.reqGpu || '';
+            document.getElementById('admin-game-os').value = g.reqOs || '';
+        };
+
+        window.resetGameForm = function() {
+            document.getElementById('admin-game-id').value = "";
+            document.getElementById('admin-game-title').value = "";
+            document.querySelectorAll('input[name="admin-game-cat"]').forEach((cb, idx) => {
+                cb.checked = (idx === 0);
+            });
+            document.getElementById('admin-game-year').value = "2005";
+            document.getElementById('admin-game-size').value = "";
+            document.getElementById('admin-game-img').value = "";
+            document.getElementById('admin-game-link').value = "";
+            document.getElementById('admin-game-link2').value = "";
+            document.getElementById('admin-game-telegram').value = "";
+            document.getElementById('admin-game-shots').value = "";
+            document.getElementById('admin-game-desc').value = "";
+            document.getElementById('admin-game-cpu').value = "";
+            document.getElementById('admin-game-ram').value = "";
+            document.getElementById('admin-game-gpu').value = "";
+            document.getElementById('admin-game-os').value = "";
+        };
+
+        window.renderAdminNewsList = function() {
+            document.getElementById('admin-news-list').innerHTML = window.news.map(n => `
+                <div class="bg-white p-2 border border-gray-300 rounded flex justify-between items-center text-xs">
+                    <div>
+                        <strong>${n.title}</strong>
+                        <p class="text-gray-600 text-[11px] formatted-text">${n.desc}</p>
+                    </div>
+                    <button onclick="deleteNews('${n.id}')" class="xp-btn-std text-xs text-red-600"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        };
+
+        window.renderAdminDonateList = function() {
+            document.getElementById('admin-donate-list').innerHTML = window.donations.map(d => `
+                <div class="bg-white p-2 border border-gray-300 rounded flex justify-between items-center text-xs">
+                    <div>
+                        <strong>${d.method}</strong>
+                        <div class="text-gray-600 text-[11px] formatted-text">${d.details}</div>
+                    </div>
+                    <button onclick="deleteDonate('${d.id}')" class="xp-btn-std text-xs text-red-600"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        };
+
+        function startClock() {
+            const update = () => {
+                document.getElementById('xp-clock').innerText = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            };
+            update();
+            setInterval(update, 10000);
+        }
+
+        window.onload = function() {
+            startClock();
+            renderGenreButtons();
+            populateCategoryCheckboxes();
+            setup3DBoxEffect();
+            setupSecretListener();
+            setupStarRatingEvents();
+            applyVaultSettings();
+        };
+    </script>
 </body>
 </html>
